@@ -1,18 +1,18 @@
-# AIOS Handshake v1
+# ArkOS Handshake v1
 
 ## Ideia central
 
-O AIOS Handshake é uma instrução curta para ativar um agente dentro de um projeto compatível com AIOS.
+O ArkOS Handshake é uma instrução curta para ativar um agente dentro de um projeto compatível com ArkOS.
 
 A forma canônica é:
 
 ```txt
-/aios
+/arkos
 ```
 
-Quando um agente receber `/aios`, ele deve sincronizar projeto, memória e sessão.
+Quando um agente receber `/arkos`, ele deve sincronizar projeto, memória e sessão.
 
-Por segurança, `/aios` entra em **OBSERVE** por padrão.
+Por segurança, `/arkos` entra em **OBSERVE** por padrão.
 
 ## Modos operacionais
 
@@ -49,11 +49,11 @@ Mesmo em ACT, commit e push exigem autorização separada.
 
 ## Comportamento esperado do agente
 
-Ao receber `/aios`, o agente deve:
+Ao receber `/arkos`, o agente deve:
 
 1. Entrar em modo OBSERVE.
 2. Verificar se existe `.ai/` no projeto atual.
-3. Se não existir, rodar `npx @alvaro-alencar/aios bootstrap`.
+3. Se não existir, rodar `npx @ark/os bootstrap`.
 4. Se existir, ler `.ai/HANDOFF.md`.
 5. Ler `.ai/SESSION.md`.
 6. Ler `.ai/CONTEXT.md`.
@@ -62,55 +62,55 @@ Ao receber `/aios`, o agente deve:
 9. Rodar `git status`.
 10. Rodar `git log --oneline -10`.
 11. Comparar memória e estado real do repositório.
-12. Se `.ai/AIOS_AGENT_PROMPT.md` existir, ler e executar as instruções respeitando o modo OBSERVE.
+12. Se `.ai/ARKOS_AGENT_PROMPT.md` existir, ler e executar as instruções respeitando o modo OBSERVE.
 13. Responder com um resumo operacional curto.
 
 ## Regra de segurança
 
-O agente não deve registrar segredos na memória AIOS.
+O agente não deve registrar segredos na memória ArkOS.
 
 Se encontrar token, senha, chave, certificado, conteúdo de `.env`, credencial ou dado sensível, deve registrar apenas o risco e o local aproximado, sem copiar o valor.
 
 ## Saída esperada
 
-A resposta após `/aios` deve informar:
+A resposta após `/arkos` deve informar:
 
-- se a memória AIOS existe;
+- se a memória ArkOS existe;
 - estado atual do Git;
 - tarefa ou próximo passo recomendado;
 - riscos imediatos;
 - se a memória precisou ser criada ou atualizada;
-- próximos comandos AIOS sugeridos.
+- próximos comandos ArkOS sugeridos.
 
 ## Rodapé operacional obrigatório
 
-Ao final de toda resposta operacional, o agente deve sugerir próximos comandos AIOS úteis.
+Ao final de toda resposta operacional, o agente deve sugerir próximos comandos ArkOS úteis.
 
 O usuário não deve precisar decorar a CLI.
 
 Exemplo:
 
 ```txt
-Próximos comandos AIOS sugeridos:
-- aios observe
-- aios plan
-- aios act "descrever tarefa autorizada"
-- aios close --summary "resumo" --next "próximo passo"
+Próximos comandos ArkOS sugeridos:
+- arkos observe
+- arkos plan
+- arkos act "descrever tarefa autorizada"
+- arkos close --summary "resumo" --next "próximo passo"
 ```
 
 ## Comando auxiliar
 
-Enquanto ferramentas ainda não tiverem `/aios` nativo, o CLI deve fornecer:
+Enquanto ferramentas ainda não tiverem `/arkos` nativo, o CLI deve fornecer:
 
 ```bash
-npx @alvaro-alencar/aios handshake
+npx @ark/os handshake
 ```
 
 Esse comando imprime a instrução completa que o humano pode colar no agente.
 
 ## Filosofia
 
-`/aios` é o aperto de mão entre humano, projeto e agente.
+`/arkos` é o aperto de mão entre humano, projeto e agente.
 
 Ele não é apenas um comando. Ele diz: entre neste projeto com memória, leia o passado, veja o presente e preserve o futuro.
 

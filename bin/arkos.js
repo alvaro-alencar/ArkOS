@@ -79,7 +79,7 @@ function main() {
       version();
       break;
     default:
-      fail(`Comando desconhecido: ${command}\n\nUse: aios --help`);
+      fail(`Comando desconhecido: ${command}\n\nUse: arkos --help`);
   }
 }
 
@@ -94,7 +94,7 @@ function init() {
   }
 
   if (fs.existsSync(targetDir) && !force) {
-    fail('A pasta .ai já existe. Use `aios init --force` para sobrescrever arquivos ausentes/atualizar template com cuidado.');
+    fail('A pasta .ai já existe. Use `arkos init --force` para sobrescrever arquivos ausentes/atualizar template com cuidado.');
   }
 
   copyDirectory(templateDir, targetDir, { overwrite: force });
@@ -103,9 +103,9 @@ function init() {
     writeAgentPrompt(cwd);
   }
 
-  console.log('AIOS inicializado em .ai/');
+  console.log('ArkOS inicializado em .ai/');
   console.log('Isso criou a estrutura da memória. Para preencher com inteligência contextual, use uma IA no projeto.');
-  printSuggestedCommands(['aios observe', 'aios plan', 'aios close --summary "sessão inicializada" --next "preencher memória"']);
+  printSuggestedCommands(['arkos observe', 'arkos plan', 'arkos close --summary "sessão inicializada" --next "preencher memória"']);
 }
 
 function bootstrap() {
@@ -114,18 +114,18 @@ function bootstrap() {
   const force = flags.has('--force');
 
   if (isInsideSelfRepo(cwd)) {
-    console.warn('[aviso] Você está rodando bootstrap dentro do próprio repositório AIOS.');
-    console.warn('No Windows, `npx @alvaro-alencar/aios` pode resolver para o pacote local em vez do publicado.');
-    console.warn('Prefira `node bin/aios.js bootstrap` para evitar ambiguidade.');
+    console.warn('[aviso] Você está rodando bootstrap dentro do próprio repositório ArkOS.');
+    console.warn('No Windows, `npx @ark/os` pode resolver para o pacote local em vez do publicado.');
+    console.warn('Prefira `node bin/arkos.js bootstrap` para evitar ambiguidade.');
   }
 
   if (!fs.existsSync(targetDir) || force) {
     copyDirectory(templateDir, targetDir, { overwrite: force });
   }
 
-  const promptAlreadyExists = fs.existsSync(path.join(cwd, '.ai', 'AIOS_AGENT_PROMPT.md'));
+  const promptAlreadyExists = fs.existsSync(path.join(cwd, '.ai', 'ARKOS_AGENT_PROMPT.md'));
   const promptFile = writeAgentPrompt(cwd, { overwrite: force });
-  console.log('AIOS bootstrap concluído.');
+  console.log('ArkOS bootstrap concluído.');
   console.log('- Estrutura .ai/ pronta.');
   if (promptAlreadyExists && !force) {
     console.log(`- Prompt do agente preservado (já existia): ${path.relative(cwd, promptFile)}`);
@@ -133,7 +133,7 @@ function bootstrap() {
   } else {
     console.log(`- Prompt para agente criado em: ${path.relative(cwd, promptFile)}`);
   }
-  printSuggestedCommands(['/aios', 'aios observe', 'aios plan']);
+  printSuggestedCommands(['/arkos', 'arkos observe', 'arkos plan']);
 }
 
 function installAdapters() {
@@ -144,7 +144,7 @@ function installAdapters() {
 
   const validTargets = ['all', 'codex', 'claude', 'cursor', 'copilot'];
   if (!validTargets.includes(target)) {
-    fail(`Adaptador desconhecido: ${rawTarget}\nUse: aios install all|codex|claude|cursor|copilot`);
+    fail(`Adaptador desconhecido: ${rawTarget}\nUse: arkos install all|codex|claude|cursor|copilot`);
   }
 
   if (!fs.existsSync(path.join(cwd, '.ai'))) {
@@ -173,7 +173,7 @@ function installAdapters() {
     }
   }
 
-  console.log('AIOS adapters instalados.');
+  console.log('ArkOS adapters instalados.');
   if (written.length > 0) {
     console.log('Arquivos criados/atualizados:');
     for (const file of written) console.log(`- ${file}`);
@@ -183,7 +183,7 @@ function installAdapters() {
     for (const file of skipped) console.log(`- ${file}`);
     console.log('Use --force para sobrescrever.');
   }
-  printSuggestedCommands(['aios observe', 'aios plan', 'aios act "tarefa autorizada"', 'aios close --summary "..." --next "..."']);
+  printSuggestedCommands(['arkos observe', 'arkos plan', 'arkos act "tarefa autorizada"', 'arkos close --summary "..." --next "..."']);
 }
 
 function prompt() {
@@ -202,33 +202,33 @@ function operationalMode(mode) {
 function handshake(mode = 'observe') {
   const cwd = process.cwd();
   const memoryDir = path.join(cwd, '.ai');
-  const promptFile = path.join(memoryDir, 'AIOS_AGENT_PROMPT.md');
+  const promptFile = path.join(memoryDir, 'ARKOS_AGENT_PROMPT.md');
 
   console.log(getOperationalInstruction(mode));
 
   if (!fs.existsSync(memoryDir)) {
     console.log('\nNota: .ai/ ainda não existe neste diretório. O agente deve rodar bootstrap antes de observar.');
   } else if (!fs.existsSync(promptFile)) {
-    console.log('\nNota: .ai/ existe, mas AIOS_AGENT_PROMPT.md não existe. O agente pode usar a memória existente ou rodar bootstrap com cuidado.');
+    console.log('\nNota: .ai/ existe, mas ARKOS_AGENT_PROMPT.md não existe. O agente pode usar a memória existente ou rodar bootstrap com cuidado.');
   }
 }
 
 function getOperationalInstruction(mode) {
   const normalized = mode.toLowerCase();
-  const header = `AIOS ${normalized.toUpperCase()} MODE`;
-  const base = `Você está operando em um projeto compatível com AIOS.\n\nRegras globais:\n\n1. O repositório é a fonte da verdade.\n2. Leia a memória AIOS antes de agir: .ai/HANDOFF.md, .ai/SESSION.md, .ai/CONTEXT.md, .ai/TODO.md, .ai/DECISIONS.md e .ai/VALIDATION_CHECKLIST.md.\n3. Rode git status e git log --oneline -10 antes de qualquer conclusão operacional.\n4. Nunca registre segredos, tokens, senhas, chaves, certificados, conteúdo de .env, credenciais ou dados pessoais sensíveis.\n5. Separe claramente [observado], [inferencia], [risco], [pendencia], [decisao] e [exige confirmacao].\n6. Ao final de cada resposta, sugira os próximos comandos AIOS úteis para o usuário. O usuário não deve precisar decorar comandos.\n`;
+  const header = `ArkOS ${normalized.toUpperCase()} MODE`;
+  const base = `Você está operando em um projeto compatível com ArkOS.\n\nRegras globais:\n\n1. O repositório é a fonte da verdade.\n2. Leia a memória ArkOS antes de agir: .ai/HANDOFF.md, .ai/SESSION.md, .ai/CONTEXT.md, .ai/TODO.md, .ai/DECISIONS.md e .ai/VALIDATION_CHECKLIST.md.\n3. Rode git status e git log --oneline -10 antes de qualquer conclusão operacional.\n4. Nunca registre segredos, tokens, senhas, chaves, certificados, conteúdo de .env, credenciais ou dados pessoais sensíveis.\n5. Separe claramente [observado], [inferencia], [risco], [pendencia], [decisao] e [exige confirmacao].\n6. Ao final de cada resposta, sugira os próximos comandos ArkOS úteis para o usuário. O usuário não deve precisar decorar comandos.\n`;
 
   if (normalized === 'observe') {
-    return `${header}\n\n/aios entra em OBSERVE por padrão.\n\n${base}\nModo OBSERVE:\n\n- Leia, audite, compare e resuma.\n- Não altere código de produção.\n- Não crie commits.\n- Não faça push.\n- Não implemente features.\n- Pode atualizar apenas a pasta .ai/ quando isso for necessário para corrigir a memória operacional.\n- Se encontrar problemas, registre riscos e proponha próximos passos.\n\nSaída esperada:\n\n1. Estado da memória AIOS.\n2. Estado do Git.\n3. Divergências entre memória e repositório.\n4. Riscos imediatos.\n5. Próximo passo recomendado.\n6. Próximos comandos AIOS sugeridos.\n\nPróximos comandos AIOS sugeridos:\n- aios plan\n- aios act \"descrever tarefa autorizada\"\n- aios close --summary \"resumo\" --next \"próximo passo\"`;
+    return `${header}\n\n/arkos entra em OBSERVE por padrão.\n\n${base}\nModo OBSERVE:\n\n- Leia, audite, compare e resuma.\n- Não altere código de produção.\n- Não crie commits.\n- Não faça push.\n- Não implemente features.\n- Pode atualizar apenas a pasta .ai/ quando isso for necessário para corrigir a memória operacional.\n- Se encontrar problemas, registre riscos e proponha próximos passos.\n\nSaída esperada:\n\n1. Estado da memória ArkOS.\n2. Estado do Git.\n3. Divergências entre memória e repositório.\n4. Riscos imediatos.\n5. Próximo passo recomendado.\n6. Próximos comandos ArkOS sugeridos.\n\nPróximos comandos ArkOS sugeridos:\n- arkos plan\n- arkos act \"descrever tarefa autorizada\"\n- arkos close --summary \"resumo\" --next \"próximo passo\"`;
   }
 
   if (normalized === 'plan') {
-    return `${header}\n\n${base}\nModo PLAN:\n\n- Transforme observações em plano de ação priorizado.\n- Não altere código de produção.\n- Não crie commits.\n- Não faça push.\n- Pode atualizar apenas .ai/ se a memória estiver incorreta ou incompleta.\n- Organize o plano em milestones verificáveis, pequenas o bastante para execução segura em ACT.\n- Classifique milestones por impacto, risco e ordem recomendada.\n- Explique o que exigiria confirmação humana antes de executar.\n\nCada milestone deve conter:\n\n1. Objetivo.\n2. Critério de sucesso.\n3. Validações/comandos sugeridos.\n4. Riscos.\n5. Rollback ou caminho de reversão.\n6. Próximo passo recomendado.\n\nSaída esperada:\n\n1. Plano recomendado em milestones verificáveis.\n2. Justificativa curta.\n3. Riscos e dependências gerais.\n4. O que pode ser feito em modo ACT.\n5. Próximos comandos AIOS sugeridos.\n\nPróximos comandos AIOS sugeridos:\n- aios act \"executar o primeiro milestone do plano\"\n- aios observe\n- aios close --summary \"plano criado\" --next \"executar milestone 1\"`;
+    return `${header}\n\n${base}\nModo PLAN:\n\n- Transforme observações em plano de ação priorizado.\n- Não altere código de produção.\n- Não crie commits.\n- Não faça push.\n- Pode atualizar apenas .ai/ se a memória estiver incorreta ou incompleta.\n- Organize o plano em milestones verificáveis, pequenas o bastante para execução segura em ACT.\n- Classifique milestones por impacto, risco e ordem recomendada.\n- Explique o que exigiria confirmação humana antes de executar.\n\nCada milestone deve conter:\n\n1. Objetivo.\n2. Critério de sucesso.\n3. Validações/comandos sugeridos.\n4. Riscos.\n5. Rollback ou caminho de reversão.\n6. Próximo passo recomendado.\n\nSaída esperada:\n\n1. Plano recomendado em milestones verificáveis.\n2. Justificativa curta.\n3. Riscos e dependências gerais.\n4. O que pode ser feito em modo ACT.\n5. Próximos comandos ArkOS sugeridos.\n\nPróximos comandos ArkOS sugeridos:\n- arkos act \"executar o primeiro milestone do plano\"\n- arkos observe\n- arkos close --summary \"plano criado\" --next \"executar milestone 1\"`;
   }
 
   if (normalized === 'act') {
     const task = args.slice(1).join(' ').trim();
-    return `${header}\n\n${base}\nModo ACT:\n\n- Execute somente a tarefa explicitamente autorizada pelo usuário.\n- Antes de alterar código, declare o escopo pretendido.\n- Faça mudanças pequenas, rastreáveis e reversíveis.\n- Rode validações relevantes.\n- Atualize .ai/ com fatos, riscos, decisões e pendências.\n- Não faça commit nem push sem autorização explícita separada.\n\nTarefa autorizada recebida:\n\n${task || '[exige confirmacao] Nenhuma tarefa específica foi informada. Peça autorização antes de agir.'}\n\nSaída esperada:\n\n1. Escopo executado.\n2. Arquivos alterados.\n3. Validações rodadas.\n4. Riscos remanescentes.\n5. Próximos comandos AIOS sugeridos.\n\nPróximos comandos AIOS sugeridos:\n- aios observe\n- aios close --summary \"mudança executada\" --next \"validar/commitar\"`;
+    return `${header}\n\n${base}\nModo ACT:\n\n- Execute somente a tarefa explicitamente autorizada pelo usuário.\n- Antes de alterar código, declare o escopo pretendido.\n- Faça mudanças pequenas, rastreáveis e reversíveis.\n- Rode validações relevantes.\n- Atualize .ai/ com fatos, riscos, decisões e pendências.\n- Não faça commit nem push sem autorização explícita separada.\n\nTarefa autorizada recebida:\n\n${task || '[exige confirmacao] Nenhuma tarefa específica foi informada. Peça autorização antes de agir.'}\n\nSaída esperada:\n\n1. Escopo executado.\n2. Arquivos alterados.\n3. Validações rodadas.\n4. Riscos remanescentes.\n5. Próximos comandos ArkOS sugeridos.\n\nPróximos comandos ArkOS sugeridos:\n- arkos observe\n- arkos close --summary \"mudança executada\" --next \"validar/commitar\"`;
   }
 
   fail(`Modo desconhecido: ${mode}`);
@@ -241,14 +241,14 @@ function audit() {
   const placeholders = fs.existsSync(memoryDir) ? findPlaceholders(memoryDir) : [];
   const git = getGitSnapshot();
 
-  console.log('AIOS audit');
+  console.log('ArkOS audit');
   console.log('');
   console.log(`Diretório: ${cwd}`);
   console.log(`Memória .ai: ${fs.existsSync(memoryDir) ? 'encontrada' : 'não encontrada'}`);
   console.log('');
 
   if (missing.length === 0) {
-    console.log('Estrutura: compatível com AIOS v1');
+    console.log('Estrutura: compatível com ArkOS v1');
   } else {
     console.log('Estrutura: incompleta');
     for (const file of missing) console.log(`- ausente: .ai/${file}`);
@@ -265,7 +265,7 @@ function audit() {
   printGitSnapshot(git);
   console.log('');
   console.log('Observação: esta auditoria verifica estrutura, marcadores pendentes e estado Git. A consistência semântica profunda ainda depende de revisão por agente/humano.');
-  printSuggestedCommands(['aios observe', 'aios plan', 'aios close --summary "auditoria feita" --next "decidir próximo passo"']);
+  printSuggestedCommands(['arkos observe', 'arkos plan', 'arkos close --summary "auditoria feita" --next "decidir próximo passo"']);
 }
 
 function status() {
@@ -273,7 +273,7 @@ function status() {
   const memoryDir = path.join(cwd, '.ai');
   const git = getGitSnapshot();
 
-  console.log('AIOS status');
+  console.log('ArkOS status');
   console.log('');
   console.log(`Projeto: ${path.basename(cwd)}`);
   console.log(`Memória: ${fs.existsSync(memoryDir) ? '.ai/ encontrada' : '.ai/ não encontrada'}`);
@@ -287,7 +287,7 @@ function status() {
 
   console.log('');
   printGitSnapshot(git);
-  printSuggestedCommands(['aios observe', 'aios handoff', 'aios close --summary "status revisado" --next "..."']);
+  printSuggestedCommands(['arkos observe', 'arkos handoff', 'arkos close --summary "status revisado" --next "..."']);
 }
 
 function handoff() {
@@ -295,7 +295,7 @@ function handoff() {
   const handoffPath = path.join(memoryDir, 'HANDOFF.md');
 
   if (!fs.existsSync(handoffPath)) {
-    fail('Não encontrei .ai/HANDOFF.md. Rode `aios init` primeiro.');
+    fail('Não encontrei .ai/HANDOFF.md. Rode `arkos init` primeiro.');
   }
 
   const content = fs.readFileSync(handoffPath, 'utf8');
@@ -306,18 +306,18 @@ function handoff() {
     console.log('\n...');
     console.log('Handoff truncado em 80 linhas. Abra .ai/HANDOFF.md para ver tudo.');
   }
-  printSuggestedCommands(['aios observe', 'aios plan', 'aios close --summary "handoff revisado" --next "..."']);
+  printSuggestedCommands(['arkos observe', 'arkos plan', 'arkos close --summary "handoff revisado" --next "..."']);
 }
 
 function closeSession() {
   const cwd = process.cwd();
   const memoryDir = path.join(cwd, '.ai');
-  const summary = getFlagValue('--summary') ?? 'Sessão encerrada via AIOS CLI.';
+  const summary = getFlagValue('--summary') ?? 'Sessão encerrada via ArkOS CLI.';
   const next = getFlagValue('--next') ?? 'Revisar .ai/HANDOFF.md e comparar memória com o estado real do repositório.';
   const shouldCommit = flags.has('--commit');
 
   if (!fs.existsSync(memoryDir)) {
-    fail('Não encontrei .ai/. Rode `aios init` primeiro.');
+    fail('Não encontrei .ai/. Rode `arkos init` primeiro.');
   }
 
   const git = getGitSnapshot();
@@ -335,13 +335,13 @@ function closeSession() {
 
   const handoffContent = `# HANDOFF - Transferência para o Próximo Agente\n\n## Resumo executivo\n\n[observado] ${summary}\n\n## Estado atual\n\n[observado] Sessão encerrada em ${timestamp}.\n\n## Branch\n\n[observado] ${git.branch || '[desconhecida]'}\n\n## Estado do Git\n\n\`\`\`txt\n${git.status || 'limpo'}\n\`\`\`\n\n## Próximo passo recomendado\n\n1. [pendencia] ${next}\n\n## Primeiros minutos do próximo agente\n\n1. Ler este arquivo.\n2. Ler SESSION.md.\n3. Rodar git status.\n4. Rodar git log --oneline -10.\n5. Comparar memória e repositório antes de alterar código.\n`;
 
-  const logEntry = `\n## ${timestamp} - Sessão encerrada via AIOS CLI\n\n### Resumo\n\n[observado] ${summary}\n\n### Branch\n\n[observado] ${git.branch || '[desconhecida]'}\n\n### Estado do Git\n\n\`\`\`txt\n${git.status || 'limpo'}\n\`\`\`\n\n### Próximo passo\n\n[pendencia] ${next}\n`;
+  const logEntry = `\n## ${timestamp} - Sessão encerrada via ArkOS CLI\n\n### Resumo\n\n[observado] ${summary}\n\n### Branch\n\n[observado] ${git.branch || '[desconhecida]'}\n\n### Estado do Git\n\n\`\`\`txt\n${git.status || 'limpo'}\n\`\`\`\n\n### Próximo passo\n\n[pendencia] ${next}\n`;
 
   fs.writeFileSync(sessionPath, sessionContent, 'utf8');
   fs.writeFileSync(handoffPath, handoffContent, 'utf8');
   fs.appendFileSync(logPath, logEntry, 'utf8');
 
-  console.log('Sessão AIOS encerrada.');
+  console.log('Sessão ArkOS encerrada.');
   console.log('Arquivos atualizados:');
   console.log('- .ai/SESSION.md');
   console.log('- .ai/HANDOFF.md');
@@ -351,7 +351,7 @@ function closeSession() {
     try {
       execSync('git add .ai/', { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
       const shortSummary = summary.length > 50 ? summary.slice(0, 47) + '...' : summary;
-      const commitMsg = `chore(aios): sync memory — ${shortSummary}`;
+      const commitMsg = `chore(arkos): sync memory — ${shortSummary}`;
       execSync(`git commit -m ${JSON.stringify(commitMsg)}`, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
       console.log(`Commit .ai/ criado: ${commitMsg}`);
     } catch {
@@ -359,7 +359,7 @@ function closeSession() {
     }
   }
 
-  printSuggestedCommands(['aios observe', 'aios handoff']);
+  printSuggestedCommands(['arkos observe', 'arkos handoff']);
 }
 
 function doctor() {
@@ -376,7 +376,7 @@ function doctor() {
   let structuralScore = 40;
   const missing = getMissingFiles(memoryDir);
   if (missing.length === 0) {
-    observations.push('Estrutura .ai/ completa e compatível com AIOS v1.');
+    observations.push('Estrutura .ai/ completa e compatível com ArkOS v1.');
   } else {
     structuralScore = Math.max(0, 40 - missing.length * 5);
     for (const f of missing) risks.push(`Arquivo ausente: .ai/${f}`);
@@ -458,7 +458,7 @@ function doctor() {
     finalScore >= 70 ? 'atenção' :
     finalScore >= 50 ? 'risco' : 'crítico';
 
-  console.log('AIOS DOCTOR');
+  console.log('ArkOS DOCTOR');
   console.log('');
 
   if (observations.length > 0) {
@@ -491,10 +491,10 @@ function doctor() {
   console.log(`Health Score:     ${finalScore}/100 — ${classification}`);
 
   printSuggestedCommands([
-    'aios observe',
-    'aios plan',
-    'aios act "corrigir inconsistências de memória"',
-    'aios close --summary "diagnóstico concluído" --next "corrigir issues detectados"'
+    'arkos observe',
+    'arkos plan',
+    'arkos act "corrigir inconsistências de memória"',
+    'arkos close --summary "diagnóstico concluído" --next "corrigir issues detectados"'
   ]);
 }
 
@@ -701,7 +701,7 @@ function doctorCheckCrossConsistency(memoryDir, inconsistencies) {
     const sessionTs = extractTimestampFromSession(fs.readFileSync(sessionPath, 'utf8'));
     if (sessionTs && !fs.readFileSync(logPath, 'utf8').includes(sessionTs)) {
       deduction += 2;
-      inconsistencies.push(`SESSION.md registra timestamp "${sessionTs}" ausente em LOG.md. Sessão pode não ter sido encerrada com aios close.`);
+      inconsistencies.push(`SESSION.md registra timestamp "${sessionTs}" ausente em LOG.md. Sessão pode não ter sido encerrada com arkos close.`);
     }
   }
 
@@ -709,10 +709,10 @@ function doctorCheckCrossConsistency(memoryDir, inconsistencies) {
 }
 
 function extractBranchFromMemory(content) {
-  // Tenta "## Branch atual" (formato SESSION do aios close)
+  // Tenta "## Branch atual" (formato SESSION do arkos close)
   const m1 = content.match(/##\s*Branch\s+atual[\s\S]*?\[observado\]\s+(\S+)/);
   if (m1 && !isMemoryTemplatePlaceholder(m1[1])) return m1[1];
-  // Tenta "## Branch" (formato HANDOFF do aios close)
+  // Tenta "## Branch" (formato HANDOFF do arkos close)
   const m2 = content.match(/##\s*Branch[\s\S]*?\[observado\]\s+(\S+)/);
   if (m2 && !isMemoryTemplatePlaceholder(m2[1])) return m2[1];
   return null;
@@ -728,7 +728,7 @@ function extractTimestampFromSession(content) {
 }
 
 function help() {
-  console.log(`AIOS - Agent Intelligence Operating System\n\nUso:\n  aios init [--force] [--with-prompt]         Cria a memória .ai/ no projeto atual\n  aios bootstrap [--force]                    Cria .ai/ e .ai/AIOS_AGENT_PROMPT.md\n  aios install [all|codex|claude|cursor|copilot] [--force]\n                                              Instala arquivos de instrução para ferramentas de IA\n  aios observe                                Modo seguro padrão: audita e orienta sem alterar código\n  aios plan                                   Gera plano em milestones verificáveis sem executar\n  aios act \"tarefa autorizada\"              Executa somente ação explicitamente autorizada\n  aios handshake                              Imprime o handshake universal /aios em modo observe\n  aios open                                   Alias de handshake\n  aios prompt                                 Imprime o prompt para preencher a memória com uma IA\n  aios audit                                  Verifica estrutura AIOS, marcadores e estado Git\n  aios doctor                                 Diagnóstico de saúde operacional da memória AIOS\n  aios status                                 Mostra resumo operacional do projeto\n  aios handoff                                Imprime o handoff atual\n  aios close --summary \"...\" --next \"...\" [--commit]   Encerra sessão e atualiza memória; --commit commita .ai/ automaticamente\n  aios --version                              Mostra versão\n  aios --help                                 Mostra ajuda\n\nFluxo recomendado:\n  npx @alvaro-alencar/aios install all\n  aios observe\n  aios plan\n  aios act \"tarefa autorizada\"\n  aios close --summary \"o que foi feito\" --next \"próximo passo\"\n\nRegra de segurança:\n  /aios entra em OBSERVE por padrão. O agente não deve alterar código, commitar ou fazer push sem autorização explícita.`);
+  console.log(`ArkOS - Agent Runtime Operating System\n\nUso:\n  arkos init [--force] [--with-prompt]         Cria a memória .ai/ no projeto atual\n  arkos bootstrap [--force]                    Cria .ai/ e .ai/ARKOS_AGENT_PROMPT.md\n  arkos install [all|codex|claude|cursor|copilot] [--force]\n                                              Instala arquivos de instrução para ferramentas de IA\n  arkos observe                                Modo seguro padrão: audita e orienta sem alterar código\n  arkos plan                                   Gera plano em milestones verificáveis sem executar\n  arkos act \"tarefa autorizada\"              Executa somente ação explicitamente autorizada\n  arkos handshake                              Imprime o handshake universal /arkos em modo observe\n  arkos open                                   Alias de handshake\n  arkos prompt                                 Imprime o prompt para preencher a memória com uma IA\n  arkos audit                                  Verifica estrutura ArkOS, marcadores e estado Git\n  arkos doctor                                 Diagnóstico de saúde operacional da memória ArkOS\n  arkos status                                 Mostra resumo operacional do projeto\n  arkos handoff                                Imprime o handoff atual\n  arkos close --summary \"...\" --next \"...\" [--commit]   Encerra sessão e atualiza memória; --commit commita .ai/ automaticamente\n  arkos --version                              Mostra versão\n  arkos --help                                 Mostra ajuda\n\nFluxo recomendado:\n  npx @ark/os install all\n  arkos observe\n  arkos plan\n  arkos act \"tarefa autorizada\"\n  arkos close --summary \"o que foi feito\" --next \"próximo passo\"\n\nRegra de segurança:\n  /arkos entra em OBSERVE por padrão. O agente não deve alterar código, commitar ou fazer push sem autorização explícita.`);
 }
 
 function version() {
@@ -738,7 +738,7 @@ function version() {
 }
 
 function getAdapterFiles() {
-  const shared = `# AIOS Agent Instructions\n\nThis project uses AIOS, an operational memory protocol for AI-assisted projects.\n\n## Default behavior\n\nWhen the user types /aios, enter AIOS OBSERVE mode by default.\n\nOBSERVE means: read, audit, compare and summarize. Do not alter production code. Do not commit. Do not push. Do not implement features. You may update only .ai/ when the operational memory is missing, stale or incorrect.\n\nUse PLAN mode when the user asks for a plan. PLAN means: propose prioritized actions without executing them. Plans should be organized as verifiable milestones with objective, success criteria, suggested validations/commands, risks, rollback path, and next step.\n\nUse ACT mode only when the user explicitly authorizes a concrete task. ACT means: execute the authorized task, validate it, update .ai/, but do not commit or push unless the user explicitly authorizes that too.\n\n## Startup protocol\n\n1. Check whether .ai/ exists.\n2. If .ai/ does not exist, run: npx @alvaro-alencar/aios bootstrap\n3. If .ai/AIOS_AGENT_PROMPT.md exists, read it and execute its instructions, respecting OBSERVE/PLAN/ACT mode.\n4. Read .ai/HANDOFF.md, .ai/SESSION.md, .ai/CONTEXT.md, .ai/TODO.md, .ai/DECISIONS.md and .ai/VALIDATION_CHECKLIST.md.\n5. Run git status and git log --oneline -10.\n6. Compare the AIOS memory with the real repository state.\n7. Keep facts, inferences, risks, decisions and pending tasks clearly separated.\n8. Never write secrets, tokens, passwords, API keys, certificates, .env contents, credentials or sensitive personal data into AIOS memory.\n\n## Response footer\n\nAt the end of every operational response, suggest the next useful AIOS commands. The user should not need to memorize commands. Example:\n\nNext AIOS commands:\n- aios observe\n- aios plan\n- aios act \"describe authorized task\"\n- aios close --summary \"summary\" --next \"next step\"\n\nBefore ending a meaningful session, update the AIOS memory or run: npx @alvaro-alencar/aios close --summary \"summary\" --next \"next step\"\n`;
+  const shared = `# ArkOS Agent Instructions\n\nThis project uses ArkOS, an operational memory protocol for AI-assisted projects.\n\n## Default behavior\n\nWhen the user types /arkos, enter ArkOS OBSERVE mode by default.\n\nOBSERVE means: read, audit, compare and summarize. Do not alter production code. Do not commit. Do not push. Do not implement features. You may update only .ai/ when the operational memory is missing, stale or incorrect.\n\nUse PLAN mode when the user asks for a plan. PLAN means: propose prioritized actions without executing them. Plans should be organized as verifiable milestones with objective, success criteria, suggested validations/commands, risks, rollback path, and next step.\n\nUse ACT mode only when the user explicitly authorizes a concrete task. ACT means: execute the authorized task, validate it, update .ai/, but do not commit or push unless the user explicitly authorizes that too.\n\n## Startup protocol\n\n1. Check whether .ai/ exists.\n2. If .ai/ does not exist, run: npx @ark/os bootstrap\n3. If .ai/ARKOS_AGENT_PROMPT.md exists, read it and execute its instructions, respecting OBSERVE/PLAN/ACT mode.\n4. Read .ai/HANDOFF.md, .ai/SESSION.md, .ai/CONTEXT.md, .ai/TODO.md, .ai/DECISIONS.md and .ai/VALIDATION_CHECKLIST.md.\n5. Run git status and git log --oneline -10.\n6. Compare the ArkOS memory with the real repository state.\n7. Keep facts, inferences, risks, decisions and pending tasks clearly separated.\n8. Never write secrets, tokens, passwords, API keys, certificates, .env contents, credentials or sensitive personal data into ArkOS memory.\n\n## Response footer\n\nAt the end of every operational response, suggest the next useful ArkOS commands. The user should not need to memorize commands. Example:\n\nNext ArkOS commands:\n- arkos observe\n- arkos plan\n- arkos act \"describe authorized task\"\n- arkos close --summary \"summary\" --next \"next step\"\n\nBefore ending a meaningful session, update the ArkOS memory or run: npx @ark/os close --summary \"summary\" --next \"next step\"\n`;
 
   return {
     codex: [
@@ -748,7 +748,7 @@ function getAdapterFiles() {
       { path: 'CLAUDE.md', content: shared }
     ],
     cursor: [
-      { path: path.join('.cursor', 'rules', 'aios.mdc'), content: `---\nalwaysApply: true\n---\n\n${shared}` }
+      { path: path.join('.cursor', 'rules', 'arkos.mdc'), content: `---\nalwaysApply: true\n---\n\n${shared}` }
     ],
     copilot: [
       { path: path.join('.github', 'copilot-instructions.md'), content: shared }
@@ -758,7 +758,7 @@ function getAdapterFiles() {
 
 function printSuggestedCommands(commands) {
   console.log('');
-  console.log('Próximos comandos AIOS sugeridos:');
+  console.log('Próximos comandos ArkOS sugeridos:');
   for (const command of commands) console.log(`- ${command}`);
 }
 
@@ -787,7 +787,7 @@ function writeAgentPrompt(cwd, options = {}) {
   }
   const memoryDir = path.join(cwd, '.ai');
   fs.mkdirSync(memoryDir, { recursive: true });
-  const promptFile = path.join(memoryDir, 'AIOS_AGENT_PROMPT.md');
+  const promptFile = path.join(memoryDir, 'ARKOS_AGENT_PROMPT.md');
   if (fs.existsSync(promptFile) && !options.overwrite) {
     return promptFile;
   }

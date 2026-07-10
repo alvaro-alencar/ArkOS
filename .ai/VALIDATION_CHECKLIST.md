@@ -1,10 +1,10 @@
-# VALIDATION_CHECKLIST — AIOS
+# VALIDATION_CHECKLIST — ArkOS
 
 ## Instalação local
 
 ```bash
-git clone https://github.com/alvaro-alencar/AIOS.git
-cd AIOS
+git clone https://github.com/alvaro-alencar/ArkOS.git
+cd ArkOS
 npm link
 ```
 
@@ -18,8 +18,8 @@ npm run check
 
 ```bash
 npm run smoke
-aios --help
-aios --version
+arkos --help
+arkos --version
 ```
 
 ## Testes automatizados
@@ -31,26 +31,26 @@ npm test
 ## Teste de inicialização (Linux/macOS)
 
 ```bash
-mkdir /tmp/aios-test
-cd /tmp/aios-test
+mkdir /tmp/arkos-test
+cd /tmp/arkos-test
 git init
-aios init
-aios audit
-aios status
-aios handoff
+arkos init
+arkos audit
+arkos status
+arkos handoff
 ```
 
 ## Teste de inicialização (Windows)
 
 ```powershell
-$dir = "$env:TEMP\aios-test-$(Get-Random)"
+$dir = "$env:TEMP\arkos-test-$(Get-Random)"
 New-Item -ItemType Directory -Path $dir | Out-Null
 Set-Location $dir
 git init
-aios init
-aios audit
-aios status
-aios handoff
+arkos init
+arkos audit
+arkos status
+arkos handoff
 ```
 
 > Cada plataforma tem seu bloco separado acima. Use o bloco correspondente ao seu SO.
@@ -58,9 +58,9 @@ aios handoff
 ## Teste de adaptadores
 
 ```bash
-# Em projeto externo (fora do repo AIOS):
-npx @alvaro-alencar/aios install all
-# Verificar criação de: CLAUDE.md, AGENTS.md, .cursor/rules/aios.mdc, .github/copilot-instructions.md, .ai/AIOS_AGENT_PROMPT.md
+# Em projeto externo (fora do repo ArkOS):
+npx @ark/os install all
+# Verificar criação de: CLAUDE.md, AGENTS.md, .cursor/rules/arkos.mdc, .github/copilot-instructions.md, .ai/ARKOS_AGENT_PROMPT.md
 ```
 
 ## Checklist antes de PR/release
@@ -68,10 +68,10 @@ npx @alvaro-alencar/aios install all
 - [ ] `npm run check` executado sem erros.
 - [ ] `npm test` executado sem falhas.
 - [ ] `npm run smoke` executado.
-- [ ] `aios init` testado em projeto temporário.
-- [ ] `aios audit` testado em projeto com `.ai/`.
-- [ ] `aios audit` testado em projeto sem `.ai/`.
-- [ ] `aios install all` testado em projeto externo.
+- [ ] `arkos init` testado em projeto temporário.
+- [ ] `arkos audit` testado em projeto com `.ai/`.
+- [ ] `arkos audit` testado em projeto sem `.ai/`.
+- [ ] `arkos install all` testado em projeto externo.
 - [ ] README atualizado.
 - [ ] `.ai/SESSION.md` atualizado.
 - [ ] `.ai/HANDOFF.md` atualizado.
@@ -80,6 +80,6 @@ npx @alvaro-alencar/aios install all
 ## Riscos de regressão
 
 - [risco] Quebrar cópia recursiva do template.
-- [risco] `aios init --force` sobrescrever memória customizada.
-- [risco] `aios audit` dar falsa sensação de validação completa.
-- [observado] `npx` dentro do próprio repo AIOS no Windows: mitigado em 2026-06-17 — `bootstrap` detecta self-repo e avisa; `writeAgentPrompt` preserva arquivo existente sem `--force`.
+- [risco] `arkos init --force` sobrescrever memória customizada.
+- [risco] `arkos audit` dar falsa sensação de validação completa.
+- [observado] `npx` dentro do próprio repo ArkOS no Windows: mitigado em 2026-06-17 — `bootstrap` detecta self-repo e avisa; `writeAgentPrompt` preserva arquivo existente sem `--force`.

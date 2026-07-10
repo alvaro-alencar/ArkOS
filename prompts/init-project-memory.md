@@ -1,17 +1,17 @@
-# Prompt - Inicializar memória AIOS em um projeto
+# Prompt - Inicializar memória ArkOS em um projeto
 
 Use este prompt em uma IA de CLI dentro do repositório onde deseja criar a memória operacional.
 
 ```txt
 Você está trabalhando neste repositório local.
 
-Sua missão é criar ou atualizar a pasta `.ai/` seguindo o protocolo AIOS - Agent Intelligence Operating System.
+Sua missão é criar ou atualizar a pasta `.ai/` seguindo o protocolo ArkOS - Agent Runtime Operating System.
 
 A função dessa pasta é servir como memória operacional versionada do projeto, permitindo que qualquer agente de IA ou desenvolvedor humano consiga assumir o trabalho no futuro lendo apenas os arquivos da `.ai/`.
 
 ## Modo operacional obrigatório
 
-Entre em **AIOS OBSERVE mode** por padrão.
+Entre em **ArkOS OBSERVE mode** por padrão.
 
 OBSERVE significa: leia, audite, compare e resuma.
 
@@ -29,7 +29,7 @@ Você PODE:
 - criar ou atualizar apenas a pasta `.ai/`;
 - registrar fatos, inferências, riscos, decisões e pendências;
 - sugerir próximos passos;
-- sugerir comandos AIOS úteis ao final da resposta.
+- sugerir comandos ArkOS úteis ao final da resposta.
 
 Se o usuário pedir plano, entre em PLAN mode: planeje sem executar. Organize o plano em milestones verificáveis, cada uma com objetivo, critério de sucesso, validações/comandos sugeridos, riscos, rollback ou caminho de reversão e próximo passo recomendado.
 
@@ -101,7 +101,7 @@ Regras obrigatórias:
 10. Apenas crie ou atualize a memória `.ai/`.
 11. A memória deve refletir o estado real do projeto neste momento.
 12. O repositório é a fonte da verdade.
-13. Ao final de cada resposta operacional, sugira próximos comandos AIOS úteis. O usuário não deve precisar decorar comandos.
+13. Ao final de cada resposta operacional, sugira próximos comandos ArkOS úteis. O usuário não deve precisar decorar comandos.
 
 Conteúdo esperado:
 
@@ -123,15 +123,15 @@ Ao final, apresente:
 4. dúvidas que exigem confirmação humana;
 5. riscos encontrados;
 6. próximos passos recomendados;
-7. próximos comandos AIOS sugeridos.
+7. próximos comandos ArkOS sugeridos.
 
 Exemplo de rodapé:
 
 ```txt
-Próximos comandos AIOS sugeridos:
-- aios observe
-- aios plan
-- aios act "descrever tarefa autorizada"
-- aios close --summary "resumo" --next "próximo passo"
+Próximos comandos ArkOS sugeridos:
+- arkos observe
+- arkos plan
+- arkos act "descrever tarefa autorizada"
+- arkos close --summary "resumo" --next "próximo passo"
 ```
 ```

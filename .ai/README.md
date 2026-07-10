@@ -1,6 +1,6 @@
-# `.ai/` — Memória Operacional AIOS
+# `.ai/` — Memória Operacional ArkOS
 
-Esta pasta é a própria memória operacional do projeto AIOS.
+Esta pasta é a própria memória operacional do projeto ArkOS.
 
 Ela deve ser lida por agentes antes de qualquer alteração relevante no repositório.
 

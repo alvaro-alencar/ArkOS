@@ -2,7 +2,7 @@
 
 > Append-only. Não reescreva como resumo. Acrescente novas entradas no topo ou no fim mantendo ordem cronológica clara.
 
-## YYYY-MM-DD HH:mm — Criação da memória operacional AIOS
+## YYYY-MM-DD HH:mm — Criação da memória operacional ArkOS
 
 ### Agente
 
@@ -10,7 +10,7 @@ IA via CLI
 
 ### Objetivo
 
-Criar a memória operacional versionada do projeto seguindo o protocolo AIOS.
+Criar a memória operacional versionada do projeto seguindo o protocolo ArkOS.
 
 ### Ações executadas
 

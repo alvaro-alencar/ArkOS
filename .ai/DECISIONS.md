@@ -1,13 +1,13 @@
-# DECISIONS - AIOS
+# DECISIONS - ArkOS
 
-## 2026-06-15 - AIOS como protocolo e CLI agnóstico
+## 2026-06-15 - ArkOS como protocolo e CLI agnóstico
 
 **Status:** aceita
 **Tipo:** produto | arquitetura | processo
 
 ### Decisão
 
-[decisao] AIOS será tratado como protocolo agnóstico de memória operacional para agentes, com implementação padrão via pasta `.ai/` e CLI Node.js.
+[decisao] ArkOS será tratado como protocolo agnóstico de memória operacional para agentes, com implementação padrão via pasta `.ai/` e CLI Node.js.
 
 ### Justificativa
 
@@ -21,7 +21,7 @@ O problema central não é criar documentação por projeto, mas estabelecer um 
 
 ### Impacto
 
-O repo AIOS passa a conter especificação, templates, prompts e automação CLI.
+O repo ArkOS passa a conter especificação, templates, prompts e automação CLI.
 
 ### Riscos
 
@@ -54,11 +54,11 @@ Reduz fricção, riscos de instalação e complexidade inicial.
 
 ### Impacto
 
-O CLI é simples e portátil, mas menos sofisticado. `bin/aios.js` concentra todos os comandos (~438 linhas).
+O CLI é simples e portátil, mas menos sofisticado. `bin/arkos.js` concentra todos os comandos (~438 linhas).
 
 ### Riscos
 
-[risco] O arquivo `bin/aios.js` pode crescer e precisar ser modularizado.
+[risco] O arquivo `bin/arkos.js` pode crescer e precisar ser modularizado.
 
 ### Revisar quando
 
@@ -66,14 +66,14 @@ Quando surgirem mais comandos ou necessidade de parsing avançado.
 
 ---
 
-## 2026-06-15 - Instalador de adaptadores (`aios install`)
+## 2026-06-15 - Instalador de adaptadores (`arkos install`)
 
 **Status:** aceita
 **Tipo:** produto | experiência do usuário
 
 ### Decisão
 
-[decisao] O comando `aios install [all|codex|claude|cursor|copilot]` gera os arquivos de instrução de cada ferramenta de IA a partir de um conteúdo padronizado interno ao CLI.
+[decisao] O comando `arkos install [all|codex|claude|cursor|copilot]` gera os arquivos de instrução de cada ferramenta de IA a partir de um conteúdo padronizado interno ao CLI.
 
 ### Justificativa
 
@@ -91,7 +91,7 @@ A experiência do usuário melhora drasticamente. O conteúdo dos adaptadores fi
 ### Riscos
 
 [risco] Atualizar o conteúdo dos adaptadores exige nova versão do pacote npm.
-[risco] Rodar `aios install` dentro do próprio repo AIOS pode gerar ou alterar arquivos de adaptadores e confundir agentes se o estado Git não for checado antes; no estado observado em 2026-06-16, os adaptadores principais já estavam rastreados e apenas `.claude/` aparecia como não rastreado.
+[risco] Rodar `arkos install` dentro do próprio repo ArkOS pode gerar ou alterar arquivos de adaptadores e confundir agentes se o estado Git não for checado antes; no estado observado em 2026-06-16, os adaptadores principais já estavam rastreados e apenas `.claude/` aparecia como não rastreado.
 
 ### Revisar quando
 
@@ -122,7 +122,7 @@ Planos em milestones pequenos reduzem ambiguidade para agentes em ACT, melhoram 
 
 ### Impacto
 
-[observado] A mudança é textual e compatível com o CLI atual: atualiza instrução do `aios plan`, docs, specs, prompts e testes sem adicionar complexidade de parser.
+[observado] A mudança é textual e compatível com o CLI atual: atualiza instrução do `arkos plan`, docs, specs, prompts e testes sem adicionar complexidade de parser.
 
 ### Riscos
 
@@ -130,7 +130,7 @@ Planos em milestones pequenos reduzem ambiguidade para agentes em ACT, melhoram 
 
 ### Revisar quando
 
-Quando existir `aios doctor` ou validador semântico capaz de diagnosticar qualidade da memória e dos planos.
+Quando existir `arkos doctor` ou validador semântico capaz de diagnosticar qualidade da memória e dos planos.
 
 ---
 
@@ -141,7 +141,7 @@ Quando existir `aios doctor` ou validador semântico capaz de diagnosticar quali
 
 ### Decisão
 
-[decisao] A pasta `examples/` conterá estudos de caso de projetos reais que usam AIOS, não exemplos de código artificial.
+[decisao] A pasta `examples/` conterá estudos de caso de projetos reais que usam ArkOS, não exemplos de código artificial.
 
 Cada estudo de caso aponta para o repositório real, explica o que observar na `.ai/` daquele projeto e registra o que funcionou, o que exigiu ajuste e o que o template padrão não previu.
 
@@ -156,7 +156,7 @@ Exemplos artificiais mostram apenas o happy path controlado e ficam estales sem 
 
 ### Impacto
 
-[observado] `examples/README.md` criado em 2026-06-16 com: AIOS (self-dogfooding, completo) e placeholders para ga-core, marketplace Dr. Saulo e tutoria.
+[observado] `examples/README.md` criado em 2026-06-16 com: ArkOS (self-dogfooding, completo) e placeholders para ga-core, marketplace Dr. Saulo e tutoria.
 
 ### Riscos
 

@@ -36,4 +36,4 @@
 
 ## Concluídos
 
-- [x] [observado] Memória operacional AIOS criada no projeto.
+- [x] [observado] Memória operacional ArkOS criada no projeto.

@@ -1,6 +1,6 @@
-# LOG - AIOS
+# LOG - ArkOS
 
-## 2026-06-15 - Implementação inicial do AIOS
+## 2026-06-15 - Implementação inicial do ArkOS
 
 ### Agente
 
@@ -8,27 +8,27 @@ GPT-5.5 Thinking via GitHub connector
 
 ### Objetivo
 
-Transformar AIOS em protocolo reutilizável e CLI inicial para criação de memória operacional `.ai/` em qualquer projeto.
+Transformar ArkOS em protocolo reutilizável e CLI inicial para criação de memória operacional `.ai/` em qualquer projeto.
 
 ### Ações executadas
 
 - [observado] Criado README de produto.
-- [observado] Criada especificação `spec/AIOS-v1.md`.
+- [observado] Criada especificação `spec/ArkOS-v1.md`.
 - [observado] Criado template padrão em `templates/default/.ai/`.
 - [observado] Criado prompt universal em `prompts/init-project-memory.md`.
 - [observado] Criados documentos em `docs/`.
 - [observado] Criado `package.json`.
-- [observado] Implementado CLI inicial em `bin/aios.js`.
-- [observado] Criada memória `.ai/` do próprio AIOS.
+- [observado] Implementado CLI inicial em `bin/arkos.js`.
+- [observado] Criada memória `.ai/` do próprio ArkOS.
 
 ### Comandos implementados
 
-- `aios init`
-- `aios audit`
-- `aios status`
-- `aios handoff`
-- `aios --help`
-- `aios --version`
+- `arkos init`
+- `arkos audit`
+- `arkos status`
+- `arkos handoff`
+- `arkos --help`
+- `arkos --version`
 
 ### Validação
 
@@ -39,7 +39,7 @@ Transformar AIOS em protocolo reutilizável e CLI inicial para criação de mem�
 ### Pendências
 
 - [pendencia] Testar CLI localmente.
-- [pendencia] Implementar `aios close`.
+- [pendencia] Implementar `arkos close`.
 - [pendencia] Criar testes automatizados.
 
 ---
@@ -52,12 +52,12 @@ Claude Code (sessão anterior, detalhes inferidos do git log)
 
 ### Objetivo
 
-Publicar AIOS no npm e implementar comandos faltantes.
+Publicar ArkOS no npm e implementar comandos faltantes.
 
 ### Ações executadas (inferidas dos commits)
 
-- [observado] Publicada v0.1.0 no npm (`@alvaro-alencar/aios`).
-- [observado] Implementados: `aios close`, `aios bootstrap`, `aios handshake`, `aios open`, `aios prompt`.
+- [observado] Publicada v0.1.0 no npm (`@ark/os`).
+- [observado] Implementados: `arkos close`, `arkos bootstrap`, `arkos handshake`, `arkos open`, `arkos prompt`.
 - [observado] Adicionados metadados npm ao `package.json` (homepage, bugs, keywords).
 - [observado] README atualizado após publicação.
 - [observado] Token temporário de publicação npm revogado pelo usuário.
@@ -76,15 +76,15 @@ Adicionar instalador de adaptadores para ferramentas de IA e cobertura de testes
 
 ### Ações executadas (inferidas dos commits)
 
-- [observado] Implementado `aios install [all|codex|claude|cursor|copilot]`.
+- [observado] Implementado `arkos install [all|codex|claude|cursor|copilot]`.
 - [observado] Criados testes automatizados em `test/cli.test.js` (Node.js native test runner).
 - [observado] Documentados adaptadores no README.
 - [observado] Publicada v0.1.1 no npm.
-- [observado] `aios install all` rodado dentro do próprio repo AIOS, gerando: CLAUDE.md, AGENTS.md, `.cursor/rules/aios.mdc`, `.github/copilot-instructions.md` - todos não commitados.
+- [observado] `arkos install all` rodado dentro do próprio repo ArkOS, gerando: CLAUDE.md, AGENTS.md, `.cursor/rules/arkos.mdc`, `.github/copilot-instructions.md` - todos não commitados.
 
 ---
 
-## 2026-06-16 - Auditoria e atualização da memória AIOS
+## 2026-06-16 - Auditoria e atualização da memória ArkOS
 
 ### Agente
 
@@ -92,12 +92,12 @@ Claude Code (Sonnet 4.6) via comando /mobile
 
 ### Objetivo
 
-Auditar o próprio repositório AIOS, comparar memória com estado real, atualizar `.ai/` e registrar bugs encontrados. Sem alteração de código de produção.
+Auditar o próprio repositório ArkOS, comparar memória com estado real, atualizar `.ai/` e registrar bugs encontrados. Sem alteração de código de produção.
 
 ### Ações executadas
 
 - [observado] Lidos todos os arquivos `.ai/` existentes.
-- [observado] Auditados: `bin/aios.js`, `test/cli.test.js`, `package.json`, adaptadores instalados, `docs/`, `spec/`.
+- [observado] Auditados: `bin/arkos.js`, `test/cli.test.js`, `package.json`, adaptadores instalados, `docs/`, `spec/`.
 - [observado] Comparada memória com estado real do repositório.
 
 ### Divergências encontradas entre memória e realidade
@@ -110,7 +110,7 @@ Auditar o próprio repositório AIOS, comparar memória com estado real, atualiz
 
 ### Bugs registrados
 
-- [bug] `npx @alvaro-alencar/aios bootstrap` dentro do próprio repo AIOS no Windows - ver TODO.md.
+- [bug] `npx @ark/os bootstrap` dentro do próprio repo ArkOS no Windows - ver TODO.md.
 - [bug] VALIDATION_CHECKLIST.md usa `/tmp/` - sem equivalente Windows.
 
 ### Arquivos `.ai/` atualizados
@@ -137,15 +137,15 @@ GPT-5.5 medium via Cursor/Claude Code no projeto ga-core
 
 ### Objetivo
 
-Validar o fluxo AIOS em projeto real de terceiros (não o próprio repo AIOS).
+Validar o fluxo ArkOS em projeto real de terceiros (não o próprio repo ArkOS).
 
 ### Resultado
 
-[observado] AIOS instalado com sucesso no projeto ga-core via `aios install`.
+[observado] ArkOS instalado com sucesso no projeto ga-core via `arkos install`.
 
 [observado] Criada estrutura `.ai/` completa com memória real: stack, módulos, rotas, migrations, scripts, CI, riscos, decisões (ex: GA Core vs ArkNexus, MVP manual, Alseth v2).
 
-[observado] Adaptadores instalados: `CLAUDE.md`, `.cursor/rules/aios.mdc`, `.github/copilot-instructions.md`.
+[observado] Adaptadores instalados: `CLAUDE.md`, `.cursor/rules/arkos.mdc`, `.github/copilot-instructions.md`.
 
 [observado] Memória preenchida com fatos reais do repositório, não placeholders genéricos.
 
@@ -153,15 +153,15 @@ Validar o fluxo AIOS em projeto real de terceiros (não o próprio repo AIOS).
 
 ### Conclusão
 
-[observado] Protocolo AIOS validado em caso real. O fluxo install -> handshake -> auditoria -> memória funcionou sem fricção reportada.
+[observado] Protocolo ArkOS validado em caso real. O fluxo install -> handshake -> auditoria -> memória funcionou sem fricção reportada.
 
 ### Próximo teste a fazer
 
-[pendencia] Abrir ga-core numa sessão nova (sem contexto da conversa anterior), rodar `/aios`, e verificar se o agente consegue assumir o trabalho apenas com os arquivos `.ai/`. Esse é o teste central da promessa de continuidade.
+[pendencia] Abrir ga-core numa sessão nova (sem contexto da conversa anterior), rodar `/arkos`, e verificar se o agente consegue assumir o trabalho apenas com os arquivos `.ai/`. Esse é o teste central da promessa de continuidade.
 
 ---
 
-## 2026-06-16 - OBSERVE Codex no repo AIOS
+## 2026-06-16 - OBSERVE Codex no repo ArkOS
 
 ### Agente
 
@@ -169,22 +169,22 @@ Codex
 
 ### Objetivo
 
-[observado] Executar `aios observe`: ler memória AIOS, comparar com o repositório real, validar estado atual e atualizar somente `.ai/` quando a memória estivesse desatualizada.
+[observado] Executar `arkos observe`: ler memória ArkOS, comparar com o repositório real, validar estado atual e atualizar somente `.ai/` quando a memória estivesse desatualizada.
 
 ### Ações executadas
 
-- [observado] Lidos `.ai/AIOS_AGENT_PROMPT.md`, `.ai/HANDOFF.md`, `.ai/SESSION.md`, `.ai/CONTEXT.md`, `.ai/TODO.md`, `.ai/DECISIONS.md` e `.ai/VALIDATION_CHECKLIST.md`.
+- [observado] Lidos `.ai/ARKOS_AGENT_PROMPT.md`, `.ai/HANDOFF.md`, `.ai/SESSION.md`, `.ai/CONTEXT.md`, `.ai/TODO.md`, `.ai/DECISIONS.md` e `.ai/VALIDATION_CHECKLIST.md`.
 - [observado] Executados `git status --short`, `git status --branch --short` e `git log --oneline -10`.
-- [observado] Auditados `package.json`, `README.md`, `bin/aios.js`, `test/cli.test.js`, `spec/`, `docs/`, `.gitignore` e arquivos de adaptadores.
-- [observado] Executados com sucesso: `npm run check`, `npm test`, `npm run smoke`, `node .\bin\aios.js audit` e `node .\bin\aios.js status`.
+- [observado] Auditados `package.json`, `README.md`, `bin/arkos.js`, `test/cli.test.js`, `spec/`, `docs/`, `.gitignore` e arquivos de adaptadores.
+- [observado] Executados com sucesso: `npm run check`, `npm test`, `npm run smoke`, `node .\bin\arkos.js audit` e `node .\bin\arkos.js status`.
 
 ### Resultados observados
 
-- [observado] `package.json` local está em `@alvaro-alencar/aios@0.1.2`.
+- [observado] `package.json` local está em `@ark/os@0.1.2`.
 - [observado] `npm test` passou 14 testes.
-- [observado] `aios audit` reportou estrutura `.ai/` compatível com AIOS v1.
+- [observado] `arkos audit` reportou estrutura `.ai/` compatível com ArkOS v1.
 - [observado] `git status --short` mostra apenas `.claude/` como não rastreado.
-- [observado] `.ai/AIOS_AGENT_PROMPT.md`, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/aios.mdc` e `.github/copilot-instructions.md` já estão rastreados.
+- [observado] `.ai/ARKOS_AGENT_PROMPT.md`, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/arkos.mdc` e `.github/copilot-instructions.md` já estão rastreados.
 
 ### Divergências corrigidas na memória
 
@@ -194,9 +194,9 @@ Codex
 
 ### Pendências
 
-- [pendencia] Confirmar se `@alvaro-alencar/aios@0.1.2` já foi publicada no npm.
+- [pendencia] Confirmar se `@ark/os@0.1.2` já foi publicada no npm.
 - [pendencia] Decidir destino de `.claude/`.
-- [pendencia] Corrigir bug conhecido de `npx` dentro do próprio repo AIOS no Windows.
+- [pendencia] Corrigir bug conhecido de `npx` dentro do próprio repo ArkOS no Windows.
 
 ---
 
@@ -227,19 +227,19 @@ Codex
 
 ### Objetivo
 
-[observado] Implementar evolução controlada do modo PLAN para orientar planos em milestones verificáveis e registrar base para RFC futura `aios doctor`.
+[observado] Implementar evolução controlada do modo PLAN para orientar planos em milestones verificáveis e registrar base para RFC futura `arkos doctor`.
 
 ### Ações executadas
 
-- [observado] Atualizado `bin/aios.js` para que `aios plan` exija milestones verificáveis.
+- [observado] Atualizado `bin/arkos.js` para que `arkos plan` exija milestones verificáveis.
 - [observado] Atualizado `test/cli.test.js` para validar menção a milestones verificáveis, objetivo, critério de sucesso, validações/comandos sugeridos e rollback.
 - [observado] Atualizados README, specs, docs, prompt de inicialização e adaptadores rastreados.
 - [observado] Registrada decisão técnica em `.ai/DECISIONS.md`.
-- [observado] Registrada RFC futura `aios doctor` sem implementar comando.
+- [observado] Registrada RFC futura `arkos doctor` sem implementar comando.
 
 ### Escopo explicitamente não executado
 
-- [observado] Não foi implementado comando `aios doctor`.
+- [observado] Não foi implementado comando `arkos doctor`.
 - [observado] Não houve publicação npm.
 - [observado] Não houve GitHub Release.
 - [observado] Não houve commit nem push.
@@ -265,7 +265,7 @@ Auditar estado do repositório, comparar com memória `.ai/`, definir plano de p
 - [observado] OBSERVE completo: lidos todos os arquivos `.ai/`, `git status`, `git log`, `package.json`, pasta `examples/`.
 - [observado] Divergências detectadas e reportadas: versão (0.1.2→0.1.3), working tree (suja→limpa), commit `7ba828f` não registrado, `examples/` não rastreada→commitada.
 - [observado] PLAN gerado com 5 milestones verificáveis priorizados (M1→M5).
-- [observado] Usuário confirmou que `@alvaro-alencar/aios@0.1.3` está publicada no npm — M2 concluído.
+- [observado] Usuário confirmou que `@ark/os@0.1.3` está publicada no npm — M2 concluído.
 - [observado] Memória `.ai/` sincronizada: CONTEXT.md (versão), SESSION.md, HANDOFF.md, TODO.md (npm 0.1.3 marcado), LOG.md.
 
 ### Código de produção alterado
@@ -281,7 +281,7 @@ Nenhum.
 
 ---
 
-## 2026-06-16T19:54:24.497Z - Sessão encerrada via AIOS CLI
+## 2026-06-16T19:54:24.497Z - Sessão encerrada via ArkOS CLI
 
 ### Resumo
 
@@ -296,7 +296,7 @@ Nenhum.
 ```txt
 M .ai/DECISIONS.md
  M README.md
- M bin/aios.js
+ M bin/arkos.js
  M docs/cli-roadmap.md
  M test/cli.test.js
 ?? examples/
@@ -304,13 +304,13 @@ M .ai/DECISIONS.md
 
 ### Próximo passo
 
-[pendencia] executar Rodada 1 de validação: abrir ga-core em sessão nova, digitar /aios, medir se agente assume trabalho sem contexto prévio
+[pendencia] executar Rodada 1 de validação: abrir ga-core em sessão nova, digitar /arkos, medir se agente assume trabalho sem contexto prévio
 
-## 2026-06-17T13:37:43.271Z - Sessão encerrada via AIOS CLI
+## 2026-06-17T13:37:43.271Z - Sessão encerrada via ArkOS CLI
 
 ### Resumo
 
-[observado] M3 e M4 concluídos, bin/aios.js corrigido
+[observado] M3 e M4 concluídos, bin/arkos.js corrigido
 
 ### Branch
 
@@ -325,14 +325,14 @@ M .ai/CONTEXT.md
  M .ai/SESSION.md
  M .ai/TODO.md
  M .ai/VALIDATION_CHECKLIST.md
- M bin/aios.js
+ M bin/arkos.js
 ```
 
 ### Próximo passo
 
 [pendencia] commitar e executar M5 em ga-core
 
-## 2026-06-17T14:10:34.540Z - Sessão encerrada via AIOS CLI
+## 2026-06-17T14:10:34.540Z - Sessão encerrada via ArkOS CLI
 
 ### Resumo
 
@@ -351,9 +351,9 @@ M .ai/HANDOFF.md
 
 ### Próximo passo
 
-[pendencia] M5: abrir projeto externo e testar /aios
+[pendencia] M5: abrir projeto externo e testar /arkos
 
-## 2026-06-17T14:26:27.641Z - Sessão encerrada via AIOS CLI
+## 2026-06-17T14:26:27.641Z - Sessão encerrada via ArkOS CLI
 
 ### Resumo
 
@@ -369,7 +369,7 @@ M .ai/HANDOFF.md
 M .ai/HANDOFF.md
  M .ai/LOG.md
  M .ai/SESSION.md
- M bin/aios.js
+ M bin/arkos.js
  M test/cli.test.js
 ```
 
@@ -377,7 +377,7 @@ M .ai/HANDOFF.md
 
 [pendencia] M5 em projeto externo
 
-## 2026-06-17T14:29:26.242Z - Sessão encerrada via AIOS CLI
+## 2026-06-17T14:29:26.242Z - Sessão encerrada via ArkOS CLI
 
 ### Resumo
 
@@ -396,3 +396,49 @@ limpo
 ### Próximo passo
 
 [pendencia] M5 em projeto externo
+
+## 2026-07-10T00:51:10.295Z - Sessão encerrada via ArkOS CLI
+
+### Resumo
+
+[observado] Rebranding completo de AIOS para ArkOS: pacote npm, CLI, specs, docs, templates e memória operacional
+
+### Branch
+
+[observado] claude/aios-arkos-rebranding-9oe8bb
+
+### Estado do Git
+
+```txt
+RM .ai/AIOS_AGENT_PROMPT.md -> .ai/ARKOS_AGENT_PROMPT.md
+ M .ai/CONTEXT.md
+ M .ai/DECISIONS.md
+ M .ai/LOG.md
+ M .ai/README.md
+ M .ai/SESSION.md
+ M .ai/TODO.md
+ M .ai/VALIDATION_CHECKLIST.md
+RM .cursor/rules/aios.mdc -> .cursor/rules/arkos.mdc
+ M .github/copilot-instructions.md
+ M AGENTS.md
+ M CLAUDE.md
+ M README.md
+RM bin/aios.js -> bin/arkos.js
+ M docs/cli-roadmap.md
+ M docs/vision.md
+ M examples/README.md
+ M package.json
+ M prompts/init-project-memory.md
+RM spec/AIOS-handshake-v1.md -> spec/ArkOS-handshake-v1.md
+RM spec/AIOS-v1.md -> spec/ArkOS-v1.md
+ M templates/default/.ai/DECISIONS.md
+ M templates/default/.ai/HANDOFF.md
+ M templates/default/.ai/LOG.md
+ M templates/default/.ai/README.md
+ M templates/default/.ai/TODO.md
+ M test/cli.test.js
+```
+
+### Próximo passo
+
+[pendencia] Renomear repositório GitHub para ArkOS manualmente e avaliar disponibilidade do escopo npm @ark

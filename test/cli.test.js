@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const cliPath = path.resolve('bin', 'aios.js');
+const cliPath = path.resolve('bin', 'arkos.js');
 
 function run(args, cwd) {
   return execFileSync(process.execPath, [cliPath, ...args], {
@@ -16,15 +16,15 @@ function run(args, cwd) {
 }
 
 function tempProject() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aios-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arkos-test-'));
   execFileSync('git', ['init'], { cwd: dir, stdio: 'ignore' });
   return dir;
 }
 
 function tempProjectWithCommit() {
   const dir = tempProject();
-  execFileSync('git', ['config', 'user.email', 'test@aios.local'], { cwd: dir, stdio: 'ignore' });
-  execFileSync('git', ['config', 'user.name', 'AIOS Test'], { cwd: dir, stdio: 'ignore' });
+  execFileSync('git', ['config', 'user.email', 'test@arkos.local'], { cwd: dir, stdio: 'ignore' });
+  execFileSync('git', ['config', 'user.name', 'ArkOS Test'], { cwd: dir, stdio: 'ignore' });
   fs.writeFileSync(path.join(dir, '.gitkeep'), '', 'utf8');
   execFileSync('git', ['add', '.gitkeep'], { cwd: dir, stdio: 'ignore' });
   execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
@@ -33,13 +33,13 @@ function tempProjectWithCommit() {
 
 test('help prints usage', () => {
   const output = run(['--help'], process.cwd());
-  assert.match(output, /AIOS/);
-  assert.match(output, /aios init/);
-  assert.match(output, /aios handshake/);
-  assert.match(output, /aios install/);
-  assert.match(output, /aios observe/);
-  assert.match(output, /aios plan/);
-  assert.match(output, /aios act/);
+  assert.match(output, /ArkOS/);
+  assert.match(output, /arkos init/);
+  assert.match(output, /arkos handshake/);
+  assert.match(output, /arkos install/);
+  assert.match(output, /arkos observe/);
+  assert.match(output, /arkos plan/);
+  assert.match(output, /arkos act/);
 });
 
 test('version prints package version', () => {
@@ -72,7 +72,7 @@ test('init creates required memory files', () => {
 test('bootstrap creates agent prompt', () => {
   const dir = tempProject();
   run(['bootstrap'], dir);
-  assert.equal(fs.existsSync(path.join(dir, '.ai/AIOS_AGENT_PROMPT.md')), true);
+  assert.equal(fs.existsSync(path.join(dir, '.ai/ARKOS_AGENT_PROMPT.md')), true);
 });
 
 test('install all creates agent adapter files', () => {
@@ -82,9 +82,9 @@ test('install all creates agent adapter files', () => {
   const expected = [
     'AGENTS.md',
     'CLAUDE.md',
-    '.cursor/rules/aios.mdc',
+    '.cursor/rules/arkos.mdc',
     '.github/copilot-instructions.md',
-    '.ai/AIOS_AGENT_PROMPT.md'
+    '.ai/ARKOS_AGENT_PROMPT.md'
   ];
 
   for (const file of expected) {
@@ -92,13 +92,13 @@ test('install all creates agent adapter files', () => {
   }
 });
 
-test('install claude creates only claude adapter plus AIOS memory', () => {
+test('install claude creates only claude adapter plus ArkOS memory', () => {
   const dir = tempProject();
   run(['install', 'claude'], dir);
 
   assert.equal(fs.existsSync(path.join(dir, 'CLAUDE.md')), true);
   assert.equal(fs.existsSync(path.join(dir, 'AGENTS.md')), false);
-  assert.equal(fs.existsSync(path.join(dir, '.ai/AIOS_AGENT_PROMPT.md')), true);
+  assert.equal(fs.existsSync(path.join(dir, '.ai/ARKOS_AGENT_PROMPT.md')), true);
 });
 
 test('default command installs all adapters', () => {
@@ -110,14 +110,14 @@ test('default command installs all adapters', () => {
 
 test('observe prints safe default mode', () => {
   const output = run(['observe'], process.cwd());
-  assert.match(output, /AIOS OBSERVE MODE/);
+  assert.match(output, /ArkOS OBSERVE MODE/);
   assert.match(output, /Não altere código de produção/);
-  assert.match(output, /Próximos comandos AIOS sugeridos/);
+  assert.match(output, /Próximos comandos ArkOS sugeridos/);
 });
 
 test('plan prints planning mode without execution', () => {
   const output = run(['plan'], process.cwd());
-  assert.match(output, /AIOS PLAN MODE/);
+  assert.match(output, /ArkOS PLAN MODE/);
   assert.match(output, /Não altere código de produção/);
   assert.match(output, /plano de ação priorizado/);
   assert.match(output, /milestones verificáveis/);
@@ -129,15 +129,15 @@ test('plan prints planning mode without execution', () => {
 
 test('act prints authorized task mode', () => {
   const output = run(['act', 'corrigir bug de teste'], process.cwd());
-  assert.match(output, /AIOS ACT MODE/);
+  assert.match(output, /ArkOS ACT MODE/);
   assert.match(output, /corrigir bug de teste/);
   assert.match(output, /Não faça commit nem push/);
 });
 
 test('handshake prints observe mode by default', () => {
   const output = run(['handshake'], process.cwd());
-  assert.match(output, /AIOS OBSERVE MODE/);
-  assert.match(output, /\/aios entra em OBSERVE por padrão/);
+  assert.match(output, /ArkOS OBSERVE MODE/);
+  assert.match(output, /\/arkos entra em OBSERVE por padrão/);
 });
 
 test('adapter instructions enforce observe mode and command suggestions', () => {
@@ -148,15 +148,15 @@ test('adapter instructions enforce observe mode and command suggestions', () => 
   assert.match(agents, /Do not alter production code/);
   assert.match(agents, /verifiable milestones/);
   assert.match(agents, /At the end of every operational response/);
-  assert.match(agents, /aios plan/);
-  assert.match(agents, /aios act/);
+  assert.match(agents, /arkos plan/);
+  assert.match(agents, /arkos act/);
 });
 
 test('audit recognizes initialized memory', () => {
   const dir = tempProject();
   run(['init'], dir);
   const output = run(['audit'], dir);
-  assert.match(output, /AIOS audit/);
+  assert.match(output, /ArkOS audit/);
   assert.match(output, /Mem.ria .ai: encontrada/);
 });
 
@@ -171,21 +171,21 @@ test('close updates session, handoff and log', () => {
 
   assert.match(session, /Teste encerrado/);
   assert.match(handoff, /Continuar validacao/);
-  assert.match(log, /Sess.o encerrada via AIOS CLI/);
+  assert.match(log, /Sess.o encerrada via ArkOS CLI/);
 });
 
-test('doctor prints AIOS DOCTOR header and health score', () => {
+test('doctor prints ArkOS DOCTOR header and health score', () => {
   const output = run(['doctor'], process.cwd());
-  assert.match(output, /AIOS DOCTOR/);
+  assert.match(output, /ArkOS DOCTOR/);
   assert.match(output, /Health Score:/);
-  assert.match(output, /Próximos comandos AIOS sugeridos/);
+  assert.match(output, /Próximos comandos ArkOS sugeridos/);
 });
 
 test('doctor on fresh init detects template placeholders in TODO', () => {
   const dir = tempProject();
   run(['init'], dir);
   const output = run(['doctor'], dir);
-  assert.match(output, /AIOS DOCTOR/);
+  assert.match(output, /ArkOS DOCTOR/);
   assert.match(output, /Health Score:/);
   assert.match(output, /\[pendencia\]/);
   assert.match(output, /placeholder/);
@@ -194,7 +194,7 @@ test('doctor on fresh init detects template placeholders in TODO', () => {
 test('doctor detects missing memory structure', () => {
   const dir = tempProject();
   const output = run(['doctor'], dir);
-  assert.match(output, /AIOS DOCTOR/);
+  assert.match(output, /ArkOS DOCTOR/);
   assert.match(output, /\[risco\]/);
   assert.match(output, /ausente/);
   const scoreMatch = output.match(/Health Score:\s*(\d+)/);
@@ -344,7 +344,7 @@ test('close --commit creates a git commit for .ai/ files', () => {
   const output = run(['close', '--summary', 'Teste com commit', '--next', 'Continuar', '--commit'], dir);
   assert.match(output, /Commit .ai\/ criado/);
   const gitLog = execFileSync('git', ['log', '--oneline', '-1'], { cwd: dir, encoding: 'utf8' });
-  assert.match(gitLog, /chore\(aios\): sync memory/);
+  assert.match(gitLog, /chore\(arkos\): sync memory/);
 });
 
 test('close --commit is idempotent when nothing to commit', () => {
@@ -392,7 +392,7 @@ test('doctor detects dirty repo when SESSION says limpo', () => {
   ].join('\n'), 'utf8');
   fs.writeFileSync(path.join(dir, 'arquivo-sujo.txt'), 'conteudo', 'utf8');
   const output = run(['doctor'], dir);
-  assert.match(output, /AIOS DOCTOR/);
+  assert.match(output, /ArkOS DOCTOR/);
   assert.match(output, /\[risco\]/);
   assert.match(output, /dirty/);
 });

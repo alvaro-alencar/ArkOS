@@ -1,6 +1,6 @@
-# `.ai/` — Memória Operacional AIOS
+# `.ai/` — Memória Operacional ArkOS
 
-Esta pasta implementa o protocolo AIOS neste projeto.
+Esta pasta implementa o protocolo ArkOS neste projeto.
 
 Ela existe para permitir que agentes de IA e humanos mantenham continuidade operacional entre sessões, sem depender de histórico de conversa, memória externa ou conhecimento implícito.
 

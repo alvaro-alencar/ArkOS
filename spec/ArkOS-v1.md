@@ -1,14 +1,14 @@
-# AIOS v1 - Especificação do Protocolo
+# ArkOS v1 - Especificação do Protocolo
 
 ## Nome
 
-AIOS - Agent Intelligence Operating System.
+ArkOS - Agent Runtime Operating System.
 
 ## Definição
 
-AIOS é um protocolo de memória operacional versionada para projetos trabalhados por humanos e agentes de IA.
+ArkOS é um protocolo de memória operacional versionada para projetos trabalhados por humanos e agentes de IA.
 
-A implementação padrão do AIOS é uma pasta `.ai/` dentro do repositório do projeto.
+A implementação padrão do ArkOS é uma pasta `.ai/` dentro do repositório do projeto.
 
 ## Objetivo
 
@@ -16,7 +16,7 @@ Permitir continuidade operacional entre sessões, agentes, ferramentas e desenvo
 
 ## Escopo
 
-AIOS cobre:
+ArkOS cobre:
 
 - contexto do projeto;
 - estado atual;
@@ -27,7 +27,7 @@ AIOS cobre:
 - checklist de validação;
 - relatórios executivos futuros.
 
-AIOS não substitui:
+ArkOS não substitui:
 
 - Git;
 - README do produto;
@@ -128,7 +128,7 @@ Ao finalizar trabalho relevante, o agente deve atualizar, nesta ordem:
 
 ## Segurança
 
-A memória AIOS não deve conter:
+A memória ArkOS não deve conter:
 
 - tokens;
 - senhas;
@@ -155,14 +155,14 @@ Se houver conflito entre:
 
 1. código atual;
 2. documentação do projeto;
-3. memória AIOS;
+3. memória ArkOS;
 4. conversa anterior;
 
 prevalece o código atual, salvo confirmação humana em contrário.
 
 ## Critério de conformidade v1
 
-Um projeto é compatível com AIOS v1 se:
+Um projeto é compatível com ArkOS v1 se:
 
 - possui a estrutura obrigatória;
 - contém protocolo de abertura e encerramento;

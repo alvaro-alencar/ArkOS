@@ -12,7 +12,7 @@
 
 ## O que foi feito na última sessão
 
-- [observado] Memória operacional AIOS criada ou atualizada.
+- [observado] Memória operacional ArkOS criada ou atualizada.
 
 ## O que provavelmente deve ser feito em seguida
 
@@ -39,7 +39,7 @@
 
 ## Decisões que não devem ser revertidas sem cuidado
 
-- [decisão] Uso do AIOS como memória operacional.
+- [decisão] Uso do ArkOS como memória operacional.
 
 ## Dúvidas que precisam de humano
 

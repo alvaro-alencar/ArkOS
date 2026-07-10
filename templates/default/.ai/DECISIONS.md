@@ -31,14 +31,14 @@
 
 ---
 
-## YYYY-MM-DD — Adoção do AIOS como memória operacional
+## YYYY-MM-DD — Adoção do ArkOS como memória operacional
 
 **Status:** aceita  
 **Tipo:** processo
 
 ### Decisão
 
-[decisão] Este projeto passa a usar a pasta `.ai/` como memória operacional versionada seguindo o protocolo AIOS.
+[decisão] Este projeto passa a usar a pasta `.ai/` como memória operacional versionada seguindo o protocolo ArkOS.
 
 ### Justificativa
 
