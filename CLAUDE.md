@@ -15,7 +15,7 @@ Use ACT mode only when the user explicitly authorizes a concrete task. ACT means
 ## Startup protocol
 
 1. Check whether `.ai/` exists.
-2. If `.ai/` does not exist, run: `npx @ark/os bootstrap`.
+2. If `.ai/` does not exist, run: `npx @arksys/os bootstrap`.
 3. If `.ai/ARKOS_AGENT_PROMPT.md` exists, read it and execute its instructions, respecting OBSERVE/PLAN/ACT mode.
 4. Read `.ai/HANDOFF.md`, `.ai/SESSION.md`, `.ai/CONTEXT.md`, `.ai/TODO.md`, `.ai/DECISIONS.md` and `.ai/VALIDATION_CHECKLIST.md`.
 5. Run `git status` and `git log --oneline -10`.
@@ -40,5 +40,5 @@ Next ArkOS commands:
 Before ending a meaningful session, update the ArkOS memory or run:
 
 ```bash
-npx @ark/os close --summary "summary" --next "next step"
+npx @arksys/os close --summary "summary" --next "next step"
 ```

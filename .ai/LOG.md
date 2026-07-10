@@ -56,7 +56,7 @@ Publicar ArkOS no npm e implementar comandos faltantes.
 
 ### Ações executadas (inferidas dos commits)
 
-- [observado] Publicada v0.1.0 no npm (`@ark/os`).
+- [observado] Publicada v0.1.0 no npm (`@arksys/os`).
 - [observado] Implementados: `arkos close`, `arkos bootstrap`, `arkos handshake`, `arkos open`, `arkos prompt`.
 - [observado] Adicionados metadados npm ao `package.json` (homepage, bugs, keywords).
 - [observado] README atualizado após publicação.
@@ -110,7 +110,7 @@ Auditar o próprio repositório ArkOS, comparar memória com estado real, atuali
 
 ### Bugs registrados
 
-- [bug] `npx @ark/os bootstrap` dentro do próprio repo ArkOS no Windows - ver TODO.md.
+- [bug] `npx @arksys/os bootstrap` dentro do próprio repo ArkOS no Windows - ver TODO.md.
 - [bug] VALIDATION_CHECKLIST.md usa `/tmp/` - sem equivalente Windows.
 
 ### Arquivos `.ai/` atualizados
@@ -180,7 +180,7 @@ Codex
 
 ### Resultados observados
 
-- [observado] `package.json` local está em `@ark/os@0.1.2`.
+- [observado] `package.json` local está em `@arksys/os@0.1.2`.
 - [observado] `npm test` passou 14 testes.
 - [observado] `arkos audit` reportou estrutura `.ai/` compatível com ArkOS v1.
 - [observado] `git status --short` mostra apenas `.claude/` como não rastreado.
@@ -194,7 +194,7 @@ Codex
 
 ### Pendências
 
-- [pendencia] Confirmar se `@ark/os@0.1.2` já foi publicada no npm.
+- [pendencia] Confirmar se `@arksys/os@0.1.2` já foi publicada no npm.
 - [pendencia] Decidir destino de `.claude/`.
 - [pendencia] Corrigir bug conhecido de `npx` dentro do próprio repo ArkOS no Windows.
 
@@ -265,7 +265,7 @@ Auditar estado do repositório, comparar com memória `.ai/`, definir plano de p
 - [observado] OBSERVE completo: lidos todos os arquivos `.ai/`, `git status`, `git log`, `package.json`, pasta `examples/`.
 - [observado] Divergências detectadas e reportadas: versão (0.1.2→0.1.3), working tree (suja→limpa), commit `7ba828f` não registrado, `examples/` não rastreada→commitada.
 - [observado] PLAN gerado com 5 milestones verificáveis priorizados (M1→M5).
-- [observado] Usuário confirmou que `@ark/os@0.1.3` está publicada no npm — M2 concluído.
+- [observado] Usuário confirmou que `@arksys/os@0.1.3` está publicada no npm — M2 concluído.
 - [observado] Memória `.ai/` sincronizada: CONTEXT.md (versão), SESSION.md, HANDOFF.md, TODO.md (npm 0.1.3 marcado), LOG.md.
 
 ### Código de produção alterado

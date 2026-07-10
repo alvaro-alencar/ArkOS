@@ -1,5 +1,5 @@
 {
-  "name": "@ark/os",
+  "name": "@arksys/os",
   "version": "0.1.4",
   "description": "ArkOS - Agent Runtime Operating System: operational memory protocol and CLI for AI-assisted projects.",
   "type": "module",

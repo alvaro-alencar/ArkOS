@@ -59,7 +59,7 @@ arkos handoff
 
 ```bash
 # Em projeto externo (fora do repo ArkOS):
-npx @ark/os install all
+npx @arksys/os install all
 # Verificar criação de: CLAUDE.md, AGENTS.md, .cursor/rules/arkos.mdc, .github/copilot-instructions.md, .ai/ARKOS_AGENT_PROMPT.md
 ```
 

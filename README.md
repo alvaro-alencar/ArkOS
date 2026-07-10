@@ -81,7 +81,7 @@ Se houver mudanças pendentes, tudo bem. O ArkOS pode ajudar a observar, mas nã
 ### 2. Instale o ArkOS no projeto
 
 ```bash
-npx @ark/os@latest install all
+npx @arksys/os@latest install all
 ```
 
 Isso cria ou completa a memória `.ai/` e instala instruções para agentes:
@@ -100,7 +100,7 @@ O comando preserva arquivos existentes quando possível. Use `--force` apenas qu
 ### 3. Audite a instalação
 
 ```bash
-npx @ark/os@latest audit
+npx @arksys/os@latest audit
 ```
 
 Você verá se a estrutura `.ai/` está compatível e quais marcadores ainda precisam de preenchimento.
@@ -152,7 +152,7 @@ O agente deve agir com escopo limitado, validar o que fez e parar antes de commi
 Quando terminar uma sessão relevante:
 
 ```bash
-npx @ark/os@latest close --summary "o que foi feito" --next "próximo passo"
+npx @arksys/os@latest close --summary "o que foi feito" --next "próximo passo"
 ```
 
 Isso atualiza `SESSION.md`, `HANDOFF.md` e `LOG.md`.
@@ -162,13 +162,13 @@ Isso atualiza `SESSION.md`, `HANDOFF.md` e `LOG.md`.
 Use diretamente com npx, sem instalação global:
 
 ```bash
-npx @ark/os@latest install all
+npx @arksys/os@latest install all
 ```
 
 Ou instale globalmente:
 
 ```bash
-npm install -g @ark/os
+npm install -g @arksys/os
 arkos install all
 ```
 
@@ -178,8 +178,8 @@ Para deixar um projeto pronto para agentes de IA:
 
 ```bash
 cd meu-projeto
-npx @ark/os@latest install all
-npx @ark/os@latest audit
+npx @arksys/os@latest install all
+npx @arksys/os@latest audit
 ```
 
 Depois abra Codex, Claude Code, Cursor, Gemini CLI ou Copilot no projeto. O agente encontrará as instruções e executará o protocolo ArkOS.
@@ -201,7 +201,7 @@ Por segurança, o fluxo ArkOS entra em **OBSERVE** por padrão: o agente lê, au
 Sem suporte nativo, use o handshake:
 
 ```bash
-npx @ark/os@latest handshake
+npx @arksys/os@latest handshake
 ```
 
 Copie a saída para o agente.
@@ -402,7 +402,7 @@ ArkOS é essa camada.
 
 ### Entregues
 
-- [x] Publicação npm `@ark/os`
+- [x] Publicação npm `@arksys/os`
 - [x] Especificação inicial do protocolo
 - [x] Especificação ArkOS Handshake v1
 - [x] Template padrão `.ai/`
@@ -432,6 +432,6 @@ ArkOS é essa camada.
 
 ## Status
 
-ArkOS está publicado no npm como `@ark/os`.
+ArkOS está publicado no npm como `@arksys/os`.
 
 A versão atual é `0.1.3`, com todos os modos operacionais (OBSERVE, PLAN, ACT, CLOSE), `arkos doctor` com Semantic Memory Validator, e cobertura de testes automatizados.

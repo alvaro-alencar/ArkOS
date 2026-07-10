@@ -53,7 +53,7 @@ Ao receber `/arkos`, o agente deve:
 
 1. Entrar em modo OBSERVE.
 2. Verificar se existe `.ai/` no projeto atual.
-3. Se não existir, rodar `npx @ark/os bootstrap`.
+3. Se não existir, rodar `npx @arksys/os bootstrap`.
 4. Se existir, ler `.ai/HANDOFF.md`.
 5. Ler `.ai/SESSION.md`.
 6. Ler `.ai/CONTEXT.md`.
@@ -103,7 +103,7 @@ Próximos comandos ArkOS sugeridos:
 Enquanto ferramentas ainda não tiverem `/arkos` nativo, o CLI deve fornecer:
 
 ```bash
-npx @ark/os handshake
+npx @arksys/os handshake
 ```
 
 Esse comando imprime a instrução completa que o humano pode colar no agente.

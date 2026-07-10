@@ -9,7 +9,7 @@
 ## Urgente
 
 - [ ] [pendencia] Decidir se `.claude/` deve ser ignorado, versionado ou removido localmente.
-- [x] [observado] `@ark/os@0.1.3` publicada no npm — confirmado pelo usuário em 2026-06-17. Criar GitHub Release correspondente com changelog ainda pendente.
+- [x] [observado] `@arksys/os@0.1.3` publicada no npm — confirmado pelo usuário em 2026-06-17. Criar GitHub Release correspondente com changelog ainda pendente.
 
 ## Alta prioridade
 
