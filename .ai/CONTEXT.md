@@ -6,9 +6,9 @@
 
 [observado] A implementação padrão do protocolo é uma pasta `.ai/` dentro do repositório do projeto.
 
-[observado] Versão atual no repositório: `@arksys/os@0.1.3` (`package.json`).
+[observado] Versão atual no repositório: `@arksys/arkos@0.1.3` (`package.json`).
 
-[observado] `@arksys/os@0.1.3` confirmada como publicada no npm pelo usuário em 2026-06-17.
+[observado] `@arksys/arkos@0.1.3` confirmada como publicada no npm pelo usuário em 2026-06-17.
 
 ## Problema resolvido
 
@@ -89,7 +89,7 @@ npm link         # instala localmente para testes manuais
 ## Fluxo recomendado (projetos externos)
 
 ```bash
-npx @arksys/os install all
+npx @arksys/arkos install all
 # Depois abrir Codex / Claude Code / Cursor / Copilot no projeto
 # Ao encerrar sessão:
 arkos close --summary "o que foi feito" --next "próximo passo"
@@ -106,7 +106,7 @@ arkos close --summary "o que foi feito" --next "próximo passo"
 
 - [risco] `arkos audit` valida estrutura e marcadores, mas não faz auditoria semântica profunda.
 - [risco] `arkos init --force` pode sobrescrever conteúdo relevante.
-- [risco] `npx @arksys/os` dentro do próprio repo ArkOS no Windows: pode resolver para o pacote local pelo nome idêntico no package.json (ver TODO.md — bug registrado).
+- [risco] `npx @arksys/arkos` dentro do próprio repo ArkOS no Windows: pode resolver para o pacote local pelo nome idêntico no package.json (ver TODO.md — bug registrado).
 - [risco] `VALIDATION_CHECKLIST.md` usa `/tmp/` (Unix-only) — não funciona no Windows sem ajuste.
 
 ## Próximas expansões

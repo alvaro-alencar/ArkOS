@@ -76,7 +76,7 @@ Esses registros são mais valiosos que exemplos artificiais porque revelam fric�
 
 Se você usa ArkOS em um projeto real e quer documentar a experiência:
 
-1. Instale ArkOS no projeto: `npx @arksys/os@latest install all`.
+1. Instale ArkOS no projeto: `npx @arksys/arkos@latest install all`.
 2. Conduza pelo menos uma sessão real com `arkos observe` → `arkos plan` → `arkos act` → `arkos close`.
 3. Documente aqui o que funcionou, o que exigiu ajuste e o que ficou faltando no protocolo.
 
