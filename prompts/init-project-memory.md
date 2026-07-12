@@ -7,7 +7,7 @@ Você está trabalhando neste repositório local.
 
 Sua missão é criar ou atualizar a pasta `.ai/` seguindo o protocolo ArkOS - Agent Runtime Operating System.
 
-A função dessa pasta é servir como memória operacional versionada do projeto, permitindo que qualquer agente de IA ou desenvolvedor humano consiga assumir o trabalho no futuro lendo apenas os arquivos da `.ai/`.
+A função dessa pasta é servir como memória operacional e camada cognitiva versionada do projeto, permitindo que modelos, agentes, sessões e desenvolvedores humanos assumam o trabalho no futuro sem depender de histórico externo.
 
 ## Modo operacional obrigatório
 
@@ -15,7 +15,7 @@ Entre em **ArkOS OBSERVE mode** por padrão.
 
 OBSERVE significa: leia, audite, compare e resuma.
 
-Você NÒO deve:
+Você NÃO deve:
 
 - alterar código de produção;
 - implementar features;
@@ -28,6 +28,7 @@ Você PODE:
 
 - criar ou atualizar apenas a pasta `.ai/`;
 - registrar fatos, inferências, riscos, decisões e pendências;
+- registrar mensagens na camada cognitiva;
 - sugerir próximos passos;
 - sugerir comandos ArkOS úteis ao final da resposta.
 
@@ -81,13 +82,45 @@ Crie exatamente esta estrutura:
   TODO.md
   DECISIONS.md
   HANDOFF.md
+  CHAT.md
+  THREADS.md
+  KNOWLEDGE.md
   LOG.md
   VALIDATION_CHECKLIST.md
   RELATORIOS/
     .gitkeep
 ```
 
-Regras obrigatórias:
+## Camada cognitiva
+
+A camada cognitiva organiza a colaboração entre modelos e sessões em três níveis:
+
+1. `CHAT.md`: conversa cronológica append-only;
+2. `THREADS.md`: índice mutável das threads;
+3. `KNOWLEDGE.md`: conhecimento consolidado após crítica, validação ou convergência.
+
+Regras obrigatórias da camada cognitiva:
+
+1. Leia `THREADS.md` antes de percorrer todo o `CHAT.md`.
+2. Leia somente as threads relevantes para a tarefa atual, salvo quando uma auditoria histórica for necessária.
+3. Nunca edite nem apague mensagens anteriores de `CHAT.md`; apenas acrescente novas mensagens ao final.
+4. Identifique-se de forma estável em cada mensagem.
+5. Declare ownership antes de tocar em arquivos potencialmente compartilhados.
+6. Registre divergências explicitamente em vez de apagá-las.
+7. Quando houver convergência, consolide o resultado em `KNOWLEDGE.md`, `DECISIONS.md`, `TODO.md` ou outro documento apropriado.
+8. O chat preserva o processo; os documentos consolidados preservam o conhecimento.
+
+Formato de mensagem:
+
+```md
+### [timestamp ISO] AGENTE → DESTINATÁRIO
+STATUS: informativo | aguardando resposta | respondido | divergência registrada
+THREAD: identificador-curto
+
+Mensagem.
+```
+
+## Regras gerais obrigatórias
 
 1. Escreva tudo em português brasileiro.
 2. Use Markdown claro, técnico e navegável.
@@ -105,13 +138,16 @@ Regras obrigatórias:
 
 Conteúdo esperado:
 
-- `README.md`: protocolo operacional da pasta `.ai/`.
+- `README.md`: protocolo operacional e cognitivo da pasta `.ai/`.
 - `CONTEXT.md`: contexto estável, arquitetura, stack, comandos e mapa do projeto.
 - `SESSION.md`: estado atual, branch, git status, tarefa em andamento e próximos passos.
 - `TODO.md`: pendências priorizadas, bugs, dívidas técnicas, riscos e concluídos.
 - `DECISIONS.md`: decisões técnicas e estratégicas com justificativa e impacto.
 - `HANDOFF.md`: resumo executivo acionável para o próximo agente.
-- `LOG.md`: histórico cronológico append-only.
+- `CHAT.md`: conversa cronológica append-only entre agentes e sessões.
+- `THREADS.md`: índice navegável das conversas cognitivas.
+- `KNOWLEDGE.md`: conhecimento consolidado após crítica e validação.
+- `LOG.md`: histórico cronológico operacional append-only.
 - `VALIDATION_CHECKLIST.md`: comandos, fluxos críticos e critérios de validação.
 - `RELATORIOS/.gitkeep`: placeholder para relatórios executivos futuros.
 
