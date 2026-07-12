@@ -1,7 +1,7 @@
 {
   "name": "@arksys/arkos",
-  "version": "0.1.4",
-  "description": "ArkOS - Agent Runtime Operating System: operational memory protocol and CLI for AI-assisted projects.",
+  "version": "0.2.0",
+  "description": "ArkOS - Agent Runtime Operating System: operational memory and cognitive collaboration protocol for AI-assisted projects.",
   "type": "module",
   "bin": {
     "arkos": "bin/arkos.js"
@@ -16,6 +16,9 @@
     "ai",
     "agents",
     "memory",
+    "multi-agent",
+    "cognitive-layer",
+    "collaboration",
     "cli",
     "documentation",
     "handoff",
