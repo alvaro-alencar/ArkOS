@@ -166,3 +166,9 @@ Exemplos artificiais mostram apenas o happy path controlado e ficam estales sem 
 ### Revisar quando
 
 Quando o primeiro estudo de caso externo (ga-core ou outro) for documentado com detalhes reais.
+
+---
+
+## 2026-11-29 - Democratic Memory e evidências públicas
+
+[decisao] Propor documentação pública bilíngue, comparação de mecanismos com ai-memory e benchmark reproduzível sem dados privados. O protocolo continua agnóstico e versionado no repositório. Não afirmar resultados de testes não executados.
