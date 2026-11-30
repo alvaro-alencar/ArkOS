@@ -83,7 +83,7 @@ project/
 - [Inspect ArkOS's own operational memory](.ai/README.md).
 - [Read the protocol and handshake](spec/ArkOS-handshake-v1.md).
 
-The smoke benchmark checks persistence across two fresh Git clones. It does not measure agent reasoning, accuracy, token savings, or superiority over other tools. Those need controlled trials.
+The smoke benchmark checks persistence from a source repository to a fresh Git clone. It does not measure agent reasoning, accuracy, token savings, or superiority over other tools. Those need controlled trials.
 
 ## Development
 
