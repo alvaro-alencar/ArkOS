@@ -6,7 +6,7 @@
 
 [observado] A implementação padrão do protocolo é uma pasta `.ai/` dentro do repositório do projeto.
 
-[observado] Versão atual no repositório: `@arksys/arkos@0.1.3` (`package.json`).
+[observado] Versão atual no repositório: `@arksys/arkos@0.1.4` (`package.json`).
 
 [observado] `@arksys/arkos@0.1.3` confirmada como publicada no npm pelo usuário em 2026-06-17.
 
@@ -98,7 +98,7 @@ arkos close --summary "o que foi feito" --next "próximo passo"
 ## Padrões
 
 - [observado] Código sem dependências externas para manter portabilidade.
-- [observado] Documentação em português brasileiro.
+- [observado] README em inglês e versão em português brasileiro; documentação técnica existente em português.
 - [observado] Memória separa fatos, inferências, riscos, decisões e pendências.
 - [observado] ESM puro (type: "module" no package.json).
 
@@ -116,3 +116,5 @@ arkos close --summary "o que foi feito" --next "próximo passo"
 - [pendência] Criar exemplos reais em `examples/`.
 - [pendência] Criar validador semântico da memória.
 - [pendência] Melhorar `arkos audit` para detectar arquivos gerados mas não commitados.
+
+[decisao] Posicionamento público: Democratic Memory, memória operacional portável e governada. Não implica recursos de captura automática ou superioridade empírica.

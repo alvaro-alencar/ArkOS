@@ -442,3 +442,7 @@ RM spec/AIOS-v1.md -> spec/ArkOS-v1.md
 ### Próximo passo
 
 [pendencia] Renomear repositório GitHub para ArkOS manualmente e avaliar disponibilidade do escopo npm @ark
+
+## 2026-11-29 - Proposta de lançamento público
+
+[observado] HEAD de main: 60f9e6f; package.json 0.1.4; PR #1 aberto. Proposta em branch separada: README em inglês, versão PT-BR, princípios Democratic Memory, comparação, contribuição e benchmark. A execução Node.js não foi validada neste ambiente remoto.

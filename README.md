@@ -1,437 +1,105 @@
-# ArkOS - Agent Runtime Operating System
+# ArkOS
 
-ArkOS é um protocolo agnóstico de memória operacional para projetos assistidos por agentes de IA.
+**Democratic Memory for AI coding agents.**
 
-A ideia central é simples: todo projeto deveria ter uma memória versionada, legível por humanos e agentes, capaz de preservar contexto, decisões, pendências, riscos, validações e handoffs entre sessões.
+[English](README.md) | [Português](README.pt-BR.md) | [Protocol](spec/ArkOS-v1.md) | [Contribute](CONTRIBUTING.md)
 
-O ArkOS não é apenas uma pasta. A pasta `.ai/` é a implementação padrão do protocolo.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/%40arksys%2Farkos)](https://www.npmjs.com/package/@arksys/arkos)
 
-## O problema que o ArkOS resolve
+> Git remembers the code. ArkOS remembers the work.
 
-Você abre uma IA no projeto. Ela não sabe o que aconteceu antes.
+Switch from Claude Code to Codex, Cursor, or another agent without making a single vendor the owner of your project's decisions.
 
-Você explica o contexto. Ela entende metade.
+ArkOS is an open, repository-native operational memory protocol and a dependency-free Node.js CLI. It makes context, decisions, unresolved tasks, handoffs, and validation criteria ordinary versioned files that humans and agents can inspect together.
 
-Você troca de IA. Começa tudo de novo.
+## Why Democratic Memory?
 
-A IA mexe onde não devia, esquece uma decisão antiga, sugere refatoração fora de hora ou tenta fazer commit sem autorização.
+A project's operational knowledge should not belong exclusively to one model, machine, or conversation. The repository should carry its own context.
 
-O ArkOS cria uma memória operacional dentro do repositório para que qualquer agente consiga entrar, observar o estado real do projeto, planejar com segurança e executar apenas o que foi autorizado.
+- **Portable:** Markdown and Git, with no required memory server.
+- **Inspectable:** decisions, uncertainty, risks, and pending work are explicit.
+- **Governed:** observe first, plan next, act only within authorized scope.
+- **Interoperable:** instruction adapters for Codex, Claude Code, Cursor, and GitHub Copilot.
 
-Em linguagem simples:
+Read the [Democratic Memory principles](docs/democratic-memory.md). These are project design principles, not a claim of inventing agent memory.
 
-```txt
-Git guarda o código.
-ArkOS guarda o contexto operacional.
-```
+## Try it in a disposable Git repository
 
-## O que você verá funcionando em 5 minutos
+Requires Node.js 18+ and Git. The following uses a local checkout of ArkOS, so it does not depend on the npm registry.
 
-Depois de instalar o ArkOS em um projeto, você pode abrir uma IA de código e pedir:
-
-```txt
-arkos observe
-```
-
-A IA deve:
-
-- ler a memória `.ai/`;
-- rodar `git status` e `git log`;
-- comparar memória e repositório real;
-- apontar riscos e pendências;
-- sugerir próximos comandos;
-- não alterar código;
-- não commitar;
-- não fazer push.
-
-Depois você pode pedir:
-
-```txt
-arkos plan
-```
-
-A IA deve gerar um plano em milestones verificáveis, cada uma com objetivo, critério de sucesso, validações, riscos, rollback e próximo passo.
-
-Quando quiser autorizar uma ação específica:
-
-```txt
-arkos act "corrigir o menor problema detectado no plano"
-```
-
-A IA deve executar apenas esse escopo.
-
-## Primeiros 10 minutos
-
-Este é o caminho mais rápido para sentir o "uau".
-
-### 1. Entre em qualquer projeto com Git
-
-```bash
-cd meu-projeto
-```
-
-Confirme que o repositório está saudável:
-
-```bash
-git status
-```
-
-Se houver mudanças pendentes, tudo bem. O ArkOS pode ajudar a observar, mas não instale às cegas em um repositório com trabalho importante sem antes entender o estado atual.
-
-### 2. Instale o ArkOS no projeto
-
-```bash
-npx @arksys/arkos@latest install all
-```
-
-Isso cria ou completa a memória `.ai/` e instala instruções para agentes:
-
-```txt
-.ai/
-.ai/ARKOS_AGENT_PROMPT.md
-AGENTS.md
-CLAUDE.md
-.cursor/rules/arkos.mdc
-.github/copilot-instructions.md
-```
-
-O comando preserva arquivos existentes quando possível. Use `--force` apenas quando quiser regenerar instruções conscientemente.
-
-### 3. Audite a instalação
-
-```bash
-npx @arksys/arkos@latest audit
-```
-
-Você verá se a estrutura `.ai/` está compatível e quais marcadores ainda precisam de preenchimento.
-
-### 4. Abra sua IA de código no projeto
-
-Pode ser Claude Code, Codex, Cursor, Copilot Chat, Gemini CLI ou outra ferramenta que leia arquivos do repositório.
-
-Envie apenas:
-
-```txt
-arkos observe
-```
-
-Não explique o projeto. Esse é o teste.
-
-Se tudo estiver funcionando, o agente deve descobrir o estado do projeto sozinho lendo o repositório e a memória `.ai/`.
-
-### 5. Peça um plano
-
-```txt
-arkos plan
-```
-
-O agente deve responder com milestones verificáveis.
-
-Um bom plano deve parecer com isto:
-
-```txt
-Milestone 1: Sincronizar memória operacional
-Objetivo: atualizar .ai/ com o HEAD atual.
-Critério de sucesso: git status limpo e .ai/ consistente com git log.
-Validações: git status, git log --oneline -10, arkos audit.
-Riscos: registrar informação não verificada.
-Rollback: git restore .ai/.
-Próximo passo: validar ambiente real.
-```
-
-### 6. Autorize uma ação pequena
-
-```txt
-arkos act "executar o primeiro milestone do plano"
-```
-
-O agente deve agir com escopo limitado, validar o que fez e parar antes de commit ou push.
-
-### 7. Feche a sessão
-
-Quando terminar uma sessão relevante:
-
-```bash
-npx @arksys/arkos@latest close --summary "o que foi feito" --next "próximo passo"
-```
-
-Isso atualiza `SESSION.md`, `HANDOFF.md` e `LOG.md`.
-
-## Instalação
-
-Use diretamente com npx, sem instalação global:
-
-```bash
-npx @arksys/arkos@latest install all
-```
-
-Ou instale globalmente:
-
-```bash
-npm install -g @arksys/arkos
+```sh
+git clone https://github.com/alvaro-alencar/ArkOS.git
+cd ArkOS
+npm test
+npm link
+cd ..
+mkdir arkos-demo
+cd arkos-demo
+git init
 arkos install all
-```
-
-## Fluxo recomendado
-
-Para deixar um projeto pronto para agentes de IA:
-
-```bash
-cd meu-projeto
-npx @arksys/arkos@latest install all
-npx @arksys/arkos@latest audit
-```
-
-Depois abra Codex, Claude Code, Cursor, Gemini CLI ou Copilot no projeto. O agente encontrará as instruções e executará o protocolo ArkOS.
-
-Em ferramentas com suporte nativo ao comando, você pode digitar:
-
-```txt
+arkos audit
 arkos observe
 ```
 
-ou, se a ferramenta tiver slash command configurado:
+For npm installation, check registry availability with `npm view @arksys/arkos version` before running `npx @arksys/arkos install all`.
 
-```txt
-/arkos
+Now open an AI coding agent in the demo project. Ask it to observe the repository and populate the memory. When a session ends:
+
+```sh
+arkos close --summary "Recorded the architecture decision" --next "Validate the implementation"
+arkos handoff
 ```
 
-Por segurança, o fluxo ArkOS entra em **OBSERVE** por padrão: o agente lê, audita, compara e resume, mas não altera código, não commita e não faz push.
+Review the generated files and commit the memory with your normal Git workflow when authorized. Open a different agent in the same repository and ask it to recover the decision and next action without supplying the previous conversation.
 
-Sem suporte nativo, use o handshake:
+The CLI generates instructions and files; it does not itself run a language model or enforce agent permissions.
 
-```bash
-npx @arksys/arkos@latest handshake
+## The memory model
+
+```text
+project/
+  .ai/
+    CONTEXT.md               stable project context
+    SESSION.md               current state
+    DECISIONS.md             decisions and their rationale
+    TODO.md                  outstanding work
+    HANDOFF.md               what the next agent needs
+    LOG.md                   chronological history
+    VALIDATION_CHECKLIST.md  checks and risks
 ```
 
-Copie a saída para o agente.
+| Mode | Purpose |
+| --- | --- |
+| OBSERVE | Read and reconcile memory with Git; no production changes. |
+| PLAN | Define small, verifiable milestones and rollback paths. |
+| ACT | Carry out explicitly authorized work. |
+| CLOSE | Write a session summary, handoff, and log entry. |
 
-## Modos operacionais
+## Evidence, not hype
 
-ArkOS separa observação, planejamento e execução para evitar que agentes virem workaholics sem autorização humana.
+- [Run the reproducible handoff smoke benchmark](benchmarks/README.md).
+- [Compare repository-native memory with ai-memory](docs/comparison.md).
+- [Inspect ArkOS's own operational memory](.ai/README.md).
+- [Read the protocol and handshake](spec/ArkOS-handshake-v1.md).
 
-### OBSERVE
+The smoke benchmark checks persistence across two fresh Git clones. It does not measure agent reasoning, accuracy, token savings, or superiority over other tools. Those need controlled trials.
 
-```bash
-arkos observe
+## Development
+
+```sh
+npm run check
+npm run smoke
+npm test
+node benchmarks/handoff.mjs
 ```
 
-Modo seguro padrão. O agente deve ler a memória, comparar com o repositório, identificar riscos e sugerir próximos passos.
+Current source version: 0.1.4. Early-stage project. Automatic transcript capture, semantic retrieval, and centralized multi-user synchronization are not part of the current protocol implementation.
 
-Ele não deve alterar código de produção, commitar ou fazer push.
+## Help make agent memory portable
 
-### PLAN
+We welcome reproducible bug reports, real-world handoff reports with sensitive details removed, adapter improvements, and comparative benchmark results.
 
-```bash
-arkos plan
-```
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) or [open an issue](https://github.com/alvaro-alencar/ArkOS/issues/new/choose).
 
-Modo de planejamento. O agente deve transformar a observação em plano priorizado, sem executar.
-
-O plano deve ser organizado em milestones verificáveis, cada uma com:
-
-1. objetivo;
-2. critério de sucesso;
-3. validações ou comandos sugeridos;
-4. riscos;
-5. rollback ou caminho de reversão;
-6. próximo passo recomendado.
-
-### ACT
-
-```bash
-arkos act "tarefa autorizada"
-```
-
-Modo de ação. O agente só deve executar a tarefa explicitamente autorizada.
-
-Mesmo em ACT, commit e push exigem autorização separada.
-
-### CLOSE
-
-```bash
-arkos close --summary "sessão concluída" --next "próximo passo"
-```
-
-Fecha a sessão e atualiza a memória operacional.
-
-## Rodapé operacional
-
-As instruções geradas pelo ArkOS orientam o agente a terminar respostas operacionais sugerindo próximos comandos ArkOS. O usuário não precisa decorar a CLI.
-
-Exemplo:
-
-```txt
-Próximos comandos ArkOS sugeridos:
-- arkos observe
-- arkos plan
-- arkos act "corrigir primeiro item do plano"
-- arkos close --summary "resumo" --next "próximo passo"
-```
-
-## Uso rápido
-
-```bash
-arkos init        # cria .ai/ no projeto atual
-arkos bootstrap   # cria .ai/ e .ai/ARKOS_AGENT_PROMPT.md
-arkos install all # cria .ai/ e instruções para agentes
-arkos observe     # modo seguro: audita e orienta sem alterar código
-arkos plan        # cria plano em milestones verificáveis, sem executar
-arkos act "..."   # executa apenas tarefa autorizada
-arkos handshake   # imprime o handshake universal em modo observe
-arkos open        # alias de handshake
-arkos prompt      # imprime o prompt completo para preencher a memória
-arkos audit       # verifica estrutura ArkOS, marcadores pendentes e estado Git
-arkos doctor      # diagnóstico de saúde operacional da memória ArkOS
-arkos status      # mostra resumo operacional
-arkos handoff     # imprime .ai/HANDOFF.md
-arkos close       # encerra sessão e atualiza SESSION, HANDOFF e LOG
-```
-
-## Arquivos gerados por `install all`
-
-```txt
-.ai/
-.ai/ARKOS_AGENT_PROMPT.md
-AGENTS.md                          ← agentes compatíveis com instruções AGENTS.md
-CLAUDE.md                          ← Claude Code
-.cursor/rules/arkos.mdc             ← Cursor
-.github/copilot-instructions.md    ← GitHub Copilot
-```
-
-## Exemplo de conversa com uma IA
-
-Você:
-
-```txt
-arkos observe
-```
-
-IA:
-
-```txt
-[observado] Memória .ai/ encontrada.
-[observado] Branch main sincronizada com origin/main.
-[risco] SESSION.md não registra os dois últimos commits.
-[pendencia] Atualizar memória operacional antes de nova feature.
-
-Próximos comandos ArkOS sugeridos:
-- arkos plan
-- arkos act "sincronizar memória ArkOS com HEAD atual"
-```
-
-Você:
-
-```txt
-arkos plan
-```
-
-IA:
-
-```txt
-Milestone 1: Sincronizar memória
-Objetivo: alinhar .ai/ com o estado real do Git.
-Critério de sucesso: SESSION e HANDOFF refletem o HEAD atual.
-Validações: git status, git log --oneline -10, arkos audit.
-Riscos: registrar inferências como fatos.
-Rollback: git restore .ai/.
-Próximo passo: validar testes do projeto.
-```
-
-Você:
-
-```txt
-arkos act "executar milestone 1"
-```
-
-IA:
-
-```txt
-[observado] Alterei apenas .ai/SESSION.md, .ai/HANDOFF.md e .ai/LOG.md.
-[observado] Nenhum código de produção foi alterado.
-[observado] Não fiz commit nem push.
-```
-
-## Para quais ferramentas funciona?
-
-ArkOS é agnóstico. Ele funciona melhor com agentes que conseguem ler arquivos e rodar comandos no repositório.
-
-Testado em fluxo real com:
-
-- Claude Code;
-- OpenAI Codex CLI;
-- Gemini CLI;
-- Cursor;
-- GitHub Copilot instructions.
-
-A regra é simples: se a ferramenta consegue ler o repositório, ela consegue seguir o protocolo.
-
-## Quando usar
-
-Use ArkOS quando:
-
-- você trabalha com mais de uma IA no mesmo projeto;
-- você alterna entre sessões e perde contexto;
-- você precisa que agentes respeitem limites antes de agir;
-- você quer handoff claro entre humano e IA;
-- você quer registrar decisões, riscos, pendências e validações no próprio repositório.
-
-Evite usar como substituto de Git, testes, issues ou documentação real. ArkOS complementa essas camadas.
-
-## O problema, em termos técnicos
-
-Projetos modernos são trabalhados por humanos, assistentes de código, agentes de CLI, copilotos, modelos locais e ferramentas diferentes. Cada agente entra no projeto com pouco contexto e pode repetir análise, desfazer decisões antigas, ignorar riscos ou quebrar fluxos críticos.
-
-Código mostra o que existe. Commits mostram o que mudou. Issues mostram parte do plano. Mas falta uma camada persistente para responder o que o projeto é, como funciona, qual é o estado atual, quais decisões importam e como validar mudanças com segurança.
-
-ArkOS é essa camada.
-
-## Princípios
-
-1. O repositório é a fonte da verdade.
-2. A memória deve refletir o estado real do projeto.
-3. Fatos, inferências e dúvidas devem ser separados.
-4. Segredos nunca devem ser copiados para a memória.
-5. O próximo agente deve conseguir continuar o trabalho sem perguntar onde está.
-6. A memória deve ser útil antes de ser bonita.
-7. O protocolo deve ser agnóstico de stack, linguagem, framework e ferramenta de IA.
-8. Observar vem antes de planejar; planejar vem antes de agir.
-9. Execução exige autorização explícita.
-
-## Roadmap
-
-### Entregues
-
-- [x] Publicação npm `@arksys/arkos`
-- [x] Especificação inicial do protocolo
-- [x] Especificação ArkOS Handshake v1
-- [x] Template padrão `.ai/`
-- [x] Prompt de inicialização manual
-- [x] CLI `arkos init`
-- [x] CLI `arkos bootstrap`
-- [x] CLI `arkos install all` (Codex, Claude, Cursor, Copilot)
-- [x] CLI `arkos observe`
-- [x] CLI `arkos plan` com milestones verificáveis
-- [x] CLI `arkos act`
-- [x] CLI `arkos handshake` / `arkos open`
-- [x] CLI `arkos audit`
-- [x] CLI `arkos status`
-- [x] CLI `arkos handoff`
-- [x] CLI `arkos close`
-- [x] Testes automatizados do CLI
-- [x] CLI `arkos doctor` — diagnóstico com Structural Score, Git Score e Memory Score
-- [x] Semantic Memory Validator v1 — CONTEXT, DECISIONS, LOG, CHECKLIST e consistência cruzada
-
-### Pendentes
-
-- [ ] Estudos de caso reais por tipo de projeto — ver [`examples/README.md`](examples/README.md) (ga-core, marketplace Dr. Saulo, tutoria)
-
-### Divulgação (opcional, sem prazo)
-
-- [ ] Tutorial em vídeo ou GIF curto
-
-## Status
-
-ArkOS está publicado no npm como `@arksys/arkos`.
-
-A versão atual é `0.1.3`, com todos os modos operacionais (OBSERVE, PLAN, ACT, CLOSE), `arkos doctor` com Semantic Memory Validator, e cobertura de testes automatizados.
+MIT licensed. Maintained by [Alvaro Alencar](https://github.com/alvaro-alencar).

@@ -54,3 +54,10 @@
 - [x] [observado] Modos operacionais `arkos observe`, `arkos plan` e `arkos act` implementados e cobertos por testes.
 - [x] [observado] Adaptadores (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/arkos.mdc`, `.github/copilot-instructions.md`) rastreados pelo Git.
 - [x] [observado] `arkos plan` passou a exigir milestones verificáveis no output/instrução.
+
+## Adoção pública (2026-11-29)
+
+- [ ] [pendencia] Revisar e executar o benchmark de handoff em ambiente Node.js/Git.
+- [ ] [pendencia] Realizar experimento controlado com troca de agentes e ai-memory; publicar resultados anonimizados.
+- [ ] [pendencia] Configurar descrição, tópicos e destaque do ArkOS no perfil GitHub.
+- [ ] [pendencia] Confirmar disponibilidade da versão atual no npm antes de anúncio.
